@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>SmartCoder.id - Creative Coding Gallery</title>
+
+  <!-- Tailwind CDN -->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'navy': '#0c1220',
+            'navy-light': '#1e293b',
+            'blue-primary': '#0ea5e9',
+            'blue-neon': '#22d3ee',
+            'blue-dark': '#0c4a6e',
+          },
+          animation: {
+            'gradient': 'gradient 15s ease infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'glow': 'glow 3s ease-in-out infinite',
+          },
+          keyframes: {
+            gradient: {
+              '0%, 100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%, 100%': { boxShadow: '0 0 20px rgba(34, 211, 238, 0.5)' },
+              '50%': { boxShadow: '0 0 30px rgba(34, 211, 238, 0.8)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Background Super Terang & Transparan */
+    body {
+      background: #1e293b;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(34, 211, 238, 0.04) 0%, transparent 50%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* ============================================ */
+    /* MOBILE SCROLL ANIMATIONS - ENHANCED */
+    /* ============================================ */
+
+    .mobile-scroll-animate {
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+    }
+
+    /* Parallax effect untuk mobile */
+    @media (max-width: 768px) {
+      .mobile-parallax {
+        transition: transform 0.2s ease-out;
+      }
+    }
+
+    /* Navbar - NO BLUR DI MOBILE + ENHANCED SCROLL */
+    .nav-no-blur {
+      background: rgba(30, 41, 59, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      transition: all 0.3s ease;
+      will-change: background, box-shadow, transform;
+    }
+
+    .nav-no-blur.scrolled {
+      background: rgba(30, 41, 59, 0.95);
+      box-shadow: 0 8px 32px rgba(14, 165, 233, 0.15);
+      border-bottom-color: rgba(34, 211, 238, 0.25);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+      color: #f8fafc;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 70%;
+    }
+
+    .nav-link:hover {
+      color: #22d3ee;
+      text-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+    }
+
+    /* Logo animation */
+    .logo-glow {
+      filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.5));
+      transition: all 0.3s ease;
+    }
+
+    .logo-glow:hover {
+      filter: drop-shadow(0 0 15px rgba(34, 211, 238, 0.8));
+      transform: scale(1.05);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+      box-shadow: 0 15px 40px rgba(14, 165, 233, 0.4);
+      transition: all 0.3s ease;
+      color: white;
+      font-weight: 700;
+      min-height: 48px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 50px rgba(14, 165, 233, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid rgba(34, 211, 238, 0.5);
+      color: #22d3ee;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+      transition: all 0.3s ease;
+      font-weight: 700;
+      min-height: 48px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(34, 211, 238, 0.08);
+      border-color: #22d3ee;
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Card effects */
+    .card-hover {
+      background: rgba(30, 41, 59, 0.3);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      transition: all 0.4s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-12px);
+      border-color: rgba(14, 165, 233, 0.4);
+      box-shadow: 0 25px 60px rgba(14, 165, 233, 0.3);
+      background: rgba(30, 41, 59, 0.5);
+    }
+
+    /* Badge */
+    .badge-glow {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    /* Hamburger menu */
+    .hamburger-line {
+      background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+      transition: all 0.3s ease;
+      box-shadow: 0 0 8px rgba(14, 165, 233, 0.4);
+    }
+
+    .hamburger.open .hamburger-line:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.open .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open .hamburger-line:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      transform: translateY(-10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      max-height: 0;
+      overflow: hidden;
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      max-height: 400px;
+    }
+
+    .glass-mobile {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .glass-strong {
+      background: rgba(30, 41, 59, 0.4);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    /* Hero section - JARAK SANGAT BESAR! */
+    #home {
+      padding-top: 180px;
+      /* INCREASED! Desktop */
+      padding-bottom: 80px;
+      position: relative;
+      z-index: 10;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    /* Gallery item - CLICKABLE */
+    .gallery-item {
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.08) translateY(-8px);
+      box-shadow: 0 25px 70px rgba(14, 165, 233, 0.4);
+    }
+
+    .gallery-item img,
+    .gallery-item video {
+      transition: transform 0.6s ease;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover img,
+    .gallery-item:hover video {
+      transform: scale(1.15);
+    }
+
+    /* Social icons */
+    .social-icon {
+      background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3);
+      transition: all 0.4s ease;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .social-icon:hover {
+      transform: translateY(-5px) scale(1.1) rotate(5deg);
+      box-shadow: 0 15px 40px rgba(34, 211, 238, 0.5);
+    }
+
+    /* Pulse animation */
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .pulse-dot {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Floating animation for hero logo */
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Icon containers */
+    .icon-circle {
+      background: rgba(14, 165, 233, 0.12);
+      border: 2px solid rgba(34, 211, 238, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .icon-circle:hover {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: rgba(34, 211, 238, 0.6);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+    }
+
+    /* Text Shadow untuk visibility */
+    h1,
+    h2,
+    h3 {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Image rendering - NO BLUR */
+    img,
+    video {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+    }
+
+    /* ============================================ */
+    /* FULLSCREEN MODAL FOR IMAGES/VIDEOS */
+    /* ============================================ */
+    .fullscreen-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .fullscreen-modal.active {
+      display: flex;
+    }
+
+    .fullscreen-modal img,
+    .fullscreen-modal video {
+      max-width: 95%;
+      max-height: 95%;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 80px rgba(14, 165, 233, 0.5);
+      animation: zoomIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .fullscreen-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid #22d3ee;
+      color: white;
+      font-size: 32px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 10000;
+    }
+
+    .fullscreen-close:hover {
+      background: #22d3ee;
+      transform: rotate(90deg) scale(1.1);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.8);
+    }
+
+    /* ============================================ */
+    /* MOBILE RESPONSIVE - JARAK LEBIH BESAR + ANIMASI */
+    /* ============================================ */
+
+    @media (max-width: 768px) {
+      #home {
+        padding-top: 130px !important;
+        /* INCREASED! Mobile - lebih jauh dari navbar */
+        padding-bottom: 40px;
+        min-height: auto !important;
+      }
+
+      .float-animation {
+        max-width: 220px !important;
+        margin: 0 auto;
+        animation: float 6s ease-in-out infinite;
+        /* Keep animation on mobile */
+      }
+
+      h1 {
+        font-size: 1.4rem !important;
+        line-height: 1.3 !important;
+        word-break: break-word;
+      }
+
+      h2 {
+        font-size: 1.6rem !important;
+        line-height: 1.3 !important;
+      }
+
+      h3 {
+        font-size: 1rem !important;
+      }
+
+      p {
+        font-size: 0.875rem !important;
+        line-height: 1.5 !important;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        min-height: 48px;
+        font-size: 0.8125rem !important;
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+      }
+
+      .card-hover {
+        padding: 1rem !important;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+      }
+
+      .gallery-item img,
+      .gallery-item video {
+        height: 180px !important;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.05) translateY(-5px);
+      }
+
+      .nav-no-blur {
+        background: rgba(30, 41, 59, 0.9);
+      }
+
+      #navbar {
+        min-height: 60px;
+      }
+
+      section {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+      }
+
+      .badge-glow {
+        font-size: 0.625rem !important;
+        padding: 0.375rem 0.625rem !important;
+      }
+
+      .icon-circle {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+      }
+
+      .icon-circle svg {
+        width: 1.25rem !important;
+        height: 1.25rem !important;
+      }
+
+      .fullscreen-close {
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+      }
+
+      /* MOBILE SCROLL ANIMATIONS - ACTIVE */
+      .mobile-scroll-animate {
+        transform: translateY(0);
+      }
+
+      .mobile-scroll-animate.scroll-up {
+        transform: translateY(-5px);
+      }
+
+      .mobile-scroll-animate.scroll-down {
+        transform: translateY(5px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      #home {
+        padding-top: 120px !important;
+        /* INCREASED! Extra small mobile */
+      }
+
+      h1 {
+        font-size: 1.2rem !important;
+      }
+
+      h2 {
+        font-size: 1.4rem !important;
+      }
+
+      .float-animation {
+        max-width: 180px !important;
+      }
+    }
+
+    /* Desktop blur effects (only on desktop) */
+    @media (min-width: 769px) {
+      .nav-no-blur {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .glass-strong {
+        backdrop-filter: blur(12px);
+      }
+    }
+
+    .text-overflow-safe {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    /* Smooth transitions for all interactive elements */
+    a,
+    button,
+    .card-hover,
+    .gallery-item,
+    .social-icon {
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-50 nav-no-blur" id="navbar">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-2.5 sm:py-3 lg:py-4 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2 group">
+        <div
+          class="w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full overflow-hidden border-2 border-blue-neon/60 shadow-lg bg-slate-900 logo-glow flex-shrink-0">
+          <img src="coding.png" alt="SmartCoder Logo" class="w-full h-full object-cover">
+        </div>
+        <div class="leading-tight">
+          <span class="block text-xs sm:text-sm md:text-base font-bold gradient-text tracking-wide">SmartCoder.id</span>
+          <span class="block text-[9px] sm:text-[10px] md:text-[11px] text-slate-300">Kreasi Digital Masa Depan</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#home" class="nav-link px-3 lg:px-4 py-2 text-xs lg:text-sm font-semibold rounded-full">Home</a>
+        <a href="#projects"
+          class="nav-link px-3 lg:px-4 py-2 text-xs lg:text-sm font-semibold rounded-full">Projects</a>
+        <a href="#about" class="nav-link px-3 lg:px-4 py-2 text-xs lg:text-sm font-semibold rounded-full">About</a>
+        <a href="#gallery" class="nav-link px-3 lg:px-4 py-2 text-xs lg:text-sm font-semibold rounded-full">Galeri</a>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="menuToggle" aria-label="Toggle menu"
+          class="hamburger w-6 h-5 sm:w-7 sm:h-6 relative flex flex-col justify-between">
+          <span class="hamburger-line block w-full h-0.5 rounded-full"></span>
+          <span class="hamburger-line block w-5/6 h-0.5 rounded-full ml-auto"></span>
+          <span class="hamburger-line block w-full h-0.5 rounded-full"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <nav id="mobileMenu" class="mobile-menu md:hidden px-3 pb-3">
+      <div class="glass-mobile rounded-xl p-3 shadow-xl">
+        <a href="#home" class="flex items-center gap-2.5 px-2.5 py-2.5 rounded-lg hover:bg-blue-neon/10 transition">
+          <span class="w-9 h-9 rounded-lg icon-circle flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-blue-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs font-semibold text-white">Home</p>
+            <p class="text-[10px] text-slate-300">Hero & highlight</p>
+          </div>
+        </a>
+        <a href="#projects" class="flex items-center gap-2.5 px-2.5 py-2.5 rounded-lg hover:bg-blue-neon/10 transition">
+          <span class="w-9 h-9 rounded-lg icon-circle flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-blue-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs font-semibold text-white">Projects</p>
+            <p class="text-[10px] text-slate-300">Showcase karya</p>
+          </div>
+        </a>
+        <a href="#about" class="flex items-center gap-2.5 px-2.5 py-2.5 rounded-lg hover:bg-blue-neon/10 transition">
+          <span class="w-9 h-9 rounded-lg icon-circle flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-blue-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs font-semibold text-white">About</p>
+            <p class="text-[10px] text-slate-300">Cerita kami</p>
+          </div>
+        </a>
+        <a href="#gallery" class="flex items-center gap-2.5 px-2.5 py-2.5 rounded-lg hover:bg-blue-neon/10 transition">
+          <span class="w-9 h-9 rounded-lg icon-circle flex items-center justify-center flex-shrink-0">
+            <svg class="w-4 h-4 text-blue-neon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs font-semibold text-white">Galeri</p>
+            <p class="text-[10px] text-slate-300">Foto & video</p>
+          </div>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- HOME / HERO SECTION -->
+    <section id="home">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
+          <!-- Text Content -->
+          <div class="space-y-3 sm:space-y-4 md:space-y-6 mobile-scroll-animate" data-aos="fade-right"
+            data-aos-duration="1000">
+            <div
+              class="badge-glow inline-flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-[10px] md:text-xs uppercase tracking-widest rounded-full px-2.5 sm:px-3 md:px-5 py-1 sm:py-1.5 md:py-2">
+              <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-blue-neon pulse-dot"></span>
+              <span class="text-blue-neon font-semibold">Creative Coding</span>
+            </div>
+
+            <h1
+              class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black leading-tight text-white text-overflow-safe">
+              Ruang Inovasi Bernuansa Futuristik khas
+              <span class="block gradient-text mt-1 sm:mt-2">SmartCoder.id</span>
+            </h1>
+
+            <p
+              class="text-xs sm:text-sm md:text-base lg:text-lg text-slate-100 leading-relaxed max-w-xl text-overflow-safe">
+              smartcoder hadir sebagai wadah inovasi dan kreativitas, menghubungkan proses belajar, eksplorasi ide, dan
+              publikasi karya dalam satu pengalaman modern.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 md:gap-4 pt-1 sm:pt-2 md:pt-4">
+              <a href="#projects"
+                class="btn-primary px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 rounded-full text-xs sm:text-sm md:text-base text-center inline-flex items-center justify-center gap-2">
+                <span>Lihat Projects</span>
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#gallery"
+                class="btn-secondary px-5 sm:px-6 md:px-8 py-2.5 sm:py-3 md:py-4 rounded-full text-xs sm:text-sm md:text-base text-center inline-flex items-center justify-center gap-2">
+                <span>Lihat Galeri</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Logo Image - CLICKABLE -->
+          <div class="relative mobile-scroll-animate order-first lg:order-last" data-aos="fade-left"
+            data-aos-duration="1000" data-aos-delay="200">
+            <div
+              class="relative group cursor-pointer mx-auto max-w-[180px] sm:max-w-[220px] md:max-w-[280px] lg:max-w-sm"
+              onclick="openFullscreen('coding.png', 'image')">
+              <div
+                class="absolute -inset-2 bg-gradient-to-r from-blue-primary to-blue-neon rounded-3xl blur-2xl opacity-30 group-hover:opacity-50 transition duration-500">
+              </div>
+              <div class="relative glass-strong rounded-3xl p-3 sm:p-4 md:p-6 border border-blue-neon/20">
+                <img src="coding.png" alt="SmartCoder Logo" class="w-full h-auto rounded-2xl float-animation">
+              </div>
+            </div>
+            <p class="mt-2 sm:mt-3 md:mt-4 text-[9px] sm:text-[10px] md:text-xs text-slate-300 text-center">Klik logo
+              untuk melihat versi full.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-10 sm:py-12 md:py-16 lg:py-20 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-6 sm:mb-8 md:mb-12 mobile-scroll-animate" data-aos="fade-up">
+          <div
+            class="badge-glow inline-flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-[10px] md:text-xs uppercase tracking-widest rounded-full px-2.5 sm:px-3 md:px-5 py-1 sm:py-1.5 md:py-2 mb-2 sm:mb-3 md:mb-4">
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-blue-neon pulse-dot"></span>
+            <span class="text-blue-neon font-semibold">Tentang Kami</span>
+          </div>
+          <h2
+            class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black text-white mb-2 sm:mb-3 md:mb-4 text-overflow-safe">
+            Creative Coding untuk <span class="gradient-text">Generasi Baru</span>
+          </h2>
+          <p class="text-xs sm:text-sm md:text-base lg:text-lg text-slate-100 max-w-3xl mx-auto text-overflow-safe">
+            SmartCoder.id adalah platform creative coding yang menggabungkan seni digital dan pemrograman dengan tema
+            futuristik yang modern.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mt-6 sm:mt-8 md:mt-12">
+
+          <!-- Visi Card -->
+          <div
+            class="glass-strong rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-8 border border-blue-primary/20 mobile-scroll-animate"
+            data-aos="fade-right">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl icon-circle flex items-center justify-center mb-3 sm:mb-4 md:mb-6">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-blue-neon" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 md:mb-4">
+              Visi Kami
+            </h3>
+            <p class="text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed text-overflow-safe">
+              Menjadi tim kreatif yang mampu menciptakan karya dari ide-ide inovatif melalui pemanfaatan teknologi yang
+              berdaya guna dan bermakna bagi pendidikan, literasi, dan masyarakat.
+            </p>
+          </div>
+
+          <!-- Misi Card -->
+          <div
+            class="glass-strong rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-8 border border-blue-neon/20 mobile-scroll-animate"
+            data-aos="fade-left">
+            <div
+              class="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl icon-circle flex items-center justify-center mb-3 sm:mb-4 md:mb-6">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-blue-neon" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2 sm:mb-3 md:mb-4">
+              Misi Kami
+            </h3>
+            <ul
+              class="text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed space-y-2 sm:space-y-3 text-overflow-safe">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-neon font-bold flex-shrink-0 mt-0.5">1.</span>
+                <span>Mewujudkan ide menjadi karya nyata melalui proses perencanaan, pengembangan, dan eksekusi yang
+                  berkualitas.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-neon font-bold flex-shrink-0 mt-0.5">2.</span>
+                <span>Mengembangkan solusi berbasis teknologi dan kreativitas yang bermanfaat, mudah digunakan, dan
+                  berdampak positif.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-neon font-bold flex-shrink-0 mt-0.5">3.</span>
+                <span>Menghasilkan karya dan inovasi yang bermakna, edukatif, serta memiliki nilai guna bagi
+                  masyarakat.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-neon font-bold flex-shrink-0 mt-0.5">4.</span>
+                <span>Menumbuhkan kreativitas, kolaborasi, dan tanggung jawab dalam setiap proses kerja individu maupun
+                  tim.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-neon font-bold flex-shrink-0 mt-0.5">5.</span>
+                <span>Terus belajar, beradaptasi, dan berinovasi agar setiap ide tetap relevan dengan perkembangan
+                  zaman.</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-10 sm:py-12 md:py-16 lg:py-20 scroll-mt-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-6 sm:mb-8 md:mb-12 mobile-scroll-animate" data-aos="fade-up">
+          <div
+            class="badge-glow inline-flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-[10px] md:text-xs uppercase tracking-widest rounded-full px-2.5 sm:px-3 md:px-5 py-1 sm:py-1.5 md:py-2 mb-2 sm:mb-3 md:mb-4">
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-blue-neon pulse-dot"></span>
+            <span class="text-blue-neon font-semibold">Project Showcase</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black text-white text-overflow-safe">
+            Hasil Karya <span class="gradient-text">SmartCoder.id</span>
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
+          <!-- Game HSZAM Card -->
+          <a href="./game_hszam/index.html"
+            class="card-hover rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 mobile-scroll-animate block transition-transform hover:scale-105"
+            data-aos="fade-up" data-aos-delay="0">
+            <article>
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl icon-circle flex items-center justify-center mb-3 sm:mb-4">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-blue-neon" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                </svg>
+              </div>
+              <h3 class="text-base sm:text-lg md:text-xl font-bold text-white mb-1.5 sm:mb-2 text-overflow-safe">Game
+                HSZAM</h3>
+              <p
+                class="text-slate-100 text-[11px] sm:text-xs md:text-sm leading-relaxed mb-2.5 sm:mb-3 md:mb-4 text-overflow-safe">
+                Game interaktif dengan gameplay yang seru dan UI yang menarik menggunakan JavaScript modern.
+              </p>
+              <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-primary/10 border border-blue-primary/40 text-blue-primary text-[10px] sm:text-xs font-semibold">JavaScript</span>
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-neon/10 border border-blue-neon/40 text-blue-neon text-[10px] sm:text-xs font-semibold">HTML5</span>
+              </div>
+            </article>
+          </a>
+
+          <!-- Indah Bakery Card -->
+          <a href="./Indah Bakery/index.html"
+            class="card-hover rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 mobile-scroll-animate block transition-transform hover:scale-105"
+            data-aos="fade-up" data-aos-delay="100">
+            <article>
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl icon-circle flex items-center justify-center mb-3 sm:mb-4">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-blue-neon" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+              <h3 class="text-base sm:text-lg md:text-xl font-bold text-white mb-1.5 sm:mb-2 text-overflow-safe">Indah
+                Bakery</h3>
+              <p
+                class="text-slate-100 text-[11px] sm:text-xs md:text-sm leading-relaxed mb-2.5 sm:mb-3 md:mb-4 text-overflow-safe">
+                Website toko roti online dengan katalog produk yang menarik dan sistem pemesanan yang mudah digunakan.
+              </p>
+              <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-primary/10 border border-blue-primary/40 text-blue-primary text-[10px] sm:text-xs font-semibold">E-Commerce</span>
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-neon/10 border border-blue-neon/40 text-blue-neon text-[10px] sm:text-xs font-semibold">Responsive</span>
+              </div>
+            </article>
+          </a>
+
+          <!-- Kedai Mie Mamaw Card -->
+          <a href="./kedai_mamaw/index.html"
+            class="card-hover rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 mobile-scroll-animate block transition-transform hover:scale-105"
+            data-aos="fade-up" data-aos-delay="200">
+            <article>
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl icon-circle flex items-center justify-center mb-3 sm:mb-4">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-blue-neon" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <h3 class="text-base sm:text-lg md:text-xl font-bold text-white mb-1.5 sm:mb-2 text-overflow-safe">Kedai
+                Mie Mamaw</h3>
+              <p
+                class="text-slate-100 text-[11px] sm:text-xs md:text-sm leading-relaxed mb-2.5 sm:mb-3 md:mb-4 text-overflow-safe">
+                Website kedai mie dengan menu digital interaktif dan desain yang menggiurkan untuk pengalaman kuliner
+                online.
+              </p>
+              <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-primary/10 border border-blue-primary/40 text-blue-primary text-[10px] sm:text-xs font-semibold">Restaurant</span>
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-neon/10 border border-blue-neon/40 text-blue-neon text-[10px] sm:text-xs font-semibold">Menu
+                  Digital</span>
+              </div>
+            </article>
+          </a>
+
+          <!-- Bimbel GSC Card -->
+          <a href="./web_bimbel_GSC/index.html"
+            class="card-hover rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 mobile-scroll-animate block transition-transform hover:scale-105"
+            data-aos="fade-up" data-aos-delay="0">
+            <article>
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl icon-circle flex items-center justify-center mb-3 sm:mb-4">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-blue-neon" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+              </div>
+              <h3 class="text-base sm:text-lg md:text-xl font-bold text-white mb-1.5 sm:mb-2 text-overflow-safe">Bimbel
+                GSC</h3>
+              <p
+                class="text-slate-100 text-[11px] sm:text-xs md:text-sm leading-relaxed mb-2.5 sm:mb-3 md:mb-4 text-overflow-safe">
+                Platform website promosi untuk bimbingan belajar online yang menampilkan informasi program, materi
+                pembelajaran terstruktur, dan sistem pendaftaran siswa.
+              </p>
+              <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-primary/10 border border-blue-primary/40 text-blue-primary text-[10px] sm:text-xs font-semibold">Profile</span>
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-neon/10 border border-blue-neon/40 text-blue-neon text-[10px] sm:text-xs font-semibold">Promotion</span>
+              </div>
+            </article>
+          </a>
+
+          <!-- Pencatatan Keuangan Card -->
+          <a href="pencatatan_keuangan.html"
+            class="card-hover rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 mobile-scroll-animate block transition-transform hover:scale-105"
+            data-aos="fade-up" data-aos-delay="100">
+            <article>
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl icon-circle flex items-center justify-center mb-3 sm:mb-4">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-blue-neon" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              </div>
+              <h3 class="text-base sm:text-lg md:text-xl font-bold text-white mb-1.5 sm:mb-2 text-overflow-safe">
+                Pencatatan Keuangan</h3>
+              <p
+                class="text-slate-100 text-[11px] sm:text-xs md:text-sm leading-relaxed mb-2.5 sm:mb-3 md:mb-4 text-overflow-safe">
+                Aplikasi pencatatan keuangan dengan fitur tracking income dan expense serta visualisasi data finansial.
+              </p>
+              <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-primary/10 border border-blue-primary/40 text-blue-primary text-[10px] sm:text-xs font-semibold">Finance</span>
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-neon/10 border border-blue-neon/40 text-blue-neon text-[10px] sm:text-xs font-semibold">Entertainment
+                </span>
+              </div>
+            </article>
+          </a>
+
+          <!-- 3D Portfolio Experience Card (Original) -->
+          <a href="#"
+            class="card-hover rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6 mobile-scroll-animate block transition-transform hover:scale-105"
+            data-aos="fade-up" data-aos-delay="200">
+            <article>
+              <div
+                class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-xl icon-circle flex items-center justify-center mb-3 sm:mb-4">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-blue-neon" fill="none" stroke="currentColor"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                </svg>
+              </div>
+              <h3 class="text-base sm:text-lg md:text-xl font-bold text-white mb-1.5 sm:mb-2 text-overflow-safe">3D
+                Portfolio Experience</h3>
+              <p
+                class="text-slate-100 text-[11px] sm:text-xs md:text-sm leading-relaxed mb-2.5 sm:mb-3 md:mb-4 text-overflow-safe">
+                Portfolio interaktif dengan Three.js dan shader custom untuk efek visual premium yang outstanding dan
+                memorable.
+              </p>
+              <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-primary/10 border border-blue-primary/40 text-blue-primary text-[10px] sm:text-xs font-semibold">Three.js</span>
+                <span
+                  class="px-2 sm:px-2.5 md:px-3 py-0.5 sm:py-1 rounded-full bg-blue-neon/10 border border-blue-neon/40 text-blue-neon text-[10px] sm:text-xs font-semibold">GLSL</span>
+              </div>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- GALLERY SECTION - ALL CLICKABLE -->
+   <section id="gallery" class="py-10 sm:py-12 md:py-16 lg:py-20 scroll-mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header Section -->
+    <div class="text-center mb-6 sm:mb-8 md:mb-12 mobile-scroll-animate" data-aos="fade-up">
+      <div class="badge-glow inline-flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-[10px] md:text-xs uppercase tracking-widest rounded-full px-2.5 sm:px-3 md:px-5 py-1 sm:py-1.5 md:py-2 mb-2 sm:mb-3 md:mb-4">
+        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-blue-neon pulse-dot"></span>
+        <span class="text-blue-neon font-semibold">Galeri Kami</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-black text-white text-overflow-safe">
+        Foto & Video <span class="gradient-text">Aktivitas</span>
+      </h2>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
+      
+      <!-- Gallery Item 1 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="0" onclick="openFullscreen('file/foto3.jpeg', 'image')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <img src="file/foto3.jpeg" alt="Workshop HTML & Game Mini" class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover">
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-book"></i>
+              Workshop HTML & Game Mini
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Kelas hands-on pembuatan game sederhana dengan HTML, CSS, dan JavaScript
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gallery Item 2 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="100" onclick="openFullscreen('file/foto4.jpeg', 'image')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-neon/20">
+          <img src="file/foto4.jpeg" alt="Gameplay Recording Session" class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover">
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-camera-video"></i>
+              Gameplay Recording Session
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Session gameplay yang direkam sebagai konten untuk media sosial
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gallery Item 3 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="200" onclick="openFullscreen('file/foto5.jpeg', 'image')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <img src="file/foto5.jpeg" alt="Arduino Prototyping Session" class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover">
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-cpu"></i>
+              Arduino Prototyping Session
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Sesi langsung merakit komponen Arduino dan sensor untuk sistem tempat sampah otomatis
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gallery Item 4 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="0" onclick="openFullscreen('file/foto10.jpeg', 'image')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <img src="file/foto10.jpeg" alt="Hardware Assembly Workshop" class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover">
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-trophy"></i>
+              Hardware Assembly Workshop
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Workshop intensif membuat remote control vehicle dari nol hingga jadi
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gallery Item 5 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="100" onclick="openFullscreen('file/foto9.jpeg', 'image')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-neon/20">
+          <img src="file/foto9.jpeg" alt="Technical Workshop" class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover">
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-mortarboard"></i>
+              Technical Workshop
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Event robotika menjelaskan sistem smart trash bin menggunakan sensor ultrasonic dan motor servo
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gallery Item 6 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="200" onclick="openFullscreen('file/foto8.jpeg', 'image')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <img src="file/foto8.jpeg" alt="Smart Parking System Demo" class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover">
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-p-square"></i>
+              Smart Parking System Demo
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Presentasi dan demonstrasi proyek sistem palang parkir otomatis berbasis Arduino dengan sensor dan motor servo
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gallery Item 7 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="0" onclick="openFullscreen('file/foto1.jpeg', 'image')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-neon/20">
+          <img src="file/foto1.jpeg" alt="Hands-on Hardware Workshop" class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover">
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-tools"></i>
+              Hands-on Hardware Workshop
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Workshop praktik merakit sistem palang parkir otomatis berbasis Arduino untuk peserta tingkat intermediate
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gallery Item 8 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="100" onclick="openFullscreen('file/foto7.jpeg', 'image')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <img src="file/foto7.jpeg" alt="Tech Project Showcase" class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover">
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-mic"></i>
+              Tech Project Showcase
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Sesi penjelasan karya tempat sampah otomatis kepada siswa SMP untuk mengenalkan penerapan teknologi dalam kehidupan sehari-hari
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Gallery Item 9 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="200" onclick="openFullscreen('file/foto2.jpeg', 'image')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-neon/20">
+          <img src="file/foto2.jpeg" alt="Closing Ceremony Moment" class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover">
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-camera"></i>
+              Closing Ceremony Moment
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Foto bersama seluruh peserta dan panitia setelah rangkaian acara selesai sebagai penutup kegiatan
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 1 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="0" onclick="openFullscreen('file/video1.mp4', 'video')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <video class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover" muted loop>
+            <source src="file/video1.mp4" type="video/mp4">
+          </video>
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-play-circle"></i>
+              Hardware Project Demo
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Video percobaan langsung sensor tempat sampah otomatis dan penjelasan cara kerjanya
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 2 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="100" onclick="openFullscreen('file/video4.mp4', 'video')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-neon/20">
+          <video class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover" muted loop>
+            <source src="file/video4.mp4" type="video/mp4">
+          </video>
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-film"></i>
+              Smart Trash Bin Project Breakdown
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Tutorial lengkap penjelasan detail komponen, wiring, dan cara kerja sistem tempat sampah otomatis berbasis Arduino
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 3 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="200" onclick="openFullscreen('file/video7.mp4', 'video')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <video class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover" muted loop>
+            <source src="file/video7.mp4" type="video/mp4">
+          </video>
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-lightbulb"></i>
+              Button-Based Access Control
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Penjelasan cara kerja sistem palang parkir dengan tombol manual untuk membuka dan menutup portal secara otomatis
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 4 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="0" onclick="openFullscreen('file/video3.mp4', 'video')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-neon/20">
+          <video class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover" muted loop>
+            <source src="file/video3.mp4" type="video/mp4">
+          </video>
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-palette"></i>
+              Motorized Train Showcase
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Demonstrasi kereta api buatan anak KIR dari kardus bekas yang sudah berfungsi dan dapat berjalan
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 5 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="100" onclick="openFullscreen('file/video6.mp4', 'video')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <video class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover" muted loop>
+            <source src="file/video6.mp4" type="video/mp4">
+          </video>
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-lightning"></i>
+              Smart Attendance App Showcase
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Video demonstrasi cara kerja aplikasi e-absensi siswa dengan scan barcode dan input NIS untuk pencatatan kehadiran otomatis
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 6 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="200" onclick="openFullscreen('file/video8.mp4', 'video')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-neon/20">
+          <video class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover" muted loop>
+            <source src="file/video8.mp4" type="video/mp4">
+          </video>
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-wrench"></i>
+              Creative Coding with Python
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Video tutorial membuat pola bunga menggunakan bahasa pemrograman Python dengan loop dan fungsi grafis
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 7 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="0" onclick="openFullscreen('file/video9.mp4', 'video')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <video class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover" muted loop>
+            <source src="file/video9.mp4" type="video/mp4">
+          </video>
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-phone"></i>
+              Generative Art with Python
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Demo pembuatan desain bunga geometris kompleks menggunakan Python Turtle dengan loop dan perhitungan sudut
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 8 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="100" onclick="openFullscreen('file/video10.mp4', 'video')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-neon/20">
+          <video class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover" muted loop>
+            <source src="file/video10.mp4" type="video/mp4">
+          </video>
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-music-note-list"></i>
+              Python Lyrics Generator
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Membuat program generator lirik lagu otomatis menggunakan bahasa pemrograman Python dengan list dan random function
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Video 9 -->
+      <article class="gallery-item mobile-scroll-animate" data-aos="zoom-in" data-aos-delay="200" onclick="openFullscreen('file/video11.mp4', 'video')">
+        <div class="glass-strong overflow-hidden rounded-xl sm:rounded-2xl border border-blue-primary/20">
+          <video class="w-full h-40 sm:h-48 md:h-56 lg:h-64 object-cover" muted loop>
+            <source src="file/video11.mp4" type="video/mp4">
+          </video>
+          <div class="p-3 sm:p-4 md:p-5">
+            <h3 class="text-sm sm:text-base md:text-lg font-bold text-white mb-1 sm:mb-1.5 md:mb-2 text-overflow-safe flex items-center gap-2">
+              <i class="bi bi-joystick"></i>
+              Python 3D Game Development
+            </h3>
+            <p class="text-[11px] sm:text-xs md:text-sm text-slate-200 text-overflow-safe">
+              Video gameplay game 3D menabrak beruang yang dibuat menggunakan Python dengan library Panda3D untuk rendering grafis
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="relative z-10 mt-8 sm:mt-12 md:mt-16 lg:mt-20 overflow-hidden">
+    <!-- Gradient Border Top (seperti navbar) -->
+    <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-blue-neon to-transparent">
+    </div>
+    <div
+      class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-blue-neon/0 via-blue-neon/50 to-blue-neon/0 blur-sm">
+    </div>
+
+    <!-- Glass Effect Background -->
+    <div class="glass-strong border-t border-slate-700/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
+
+        <!-- Desktop Layout -->
+        <div class="hidden md:flex items-center justify-between gap-8">
+          <!-- Copyright Text -->
+          <div class="flex-shrink-0">
+            <p class="text-sm text-slate-200">
+              &copy; <span class="text-blue-neon font-semibold">SmartCoder.id</span>
+            </p>
+            <p class="text-xs text-slate-400 mt-1">
+              Inspiring innovation and creativity.
+            </p>
+          </div>
+
+          <!-- Social Media Icons -->
+          <div class="flex items-center gap-3">
+            <!-- TikTok -->
+            <a href="https://tiktok.com/@smartcoder.id" target="_blank"
+              class="social-icon w-12 h-12 rounded-full flex items-center justify-center border-2 border-slate-700/50 hover:border-blue-neon hover:bg-blue-neon/10 bg-slate-800/50 backdrop-blur-sm transition-all duration-300 group"
+              aria-label="TikTok">
+              <svg class="w-6 h-6 text-slate-300 group-hover:text-blue-neon transition-colors" fill="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/smartcoder.id" target="_blank"
+              class="social-icon w-12 h-12 rounded-full flex items-center justify-center border-2 border-slate-700/50 hover:border-pink-500 hover:bg-pink-500/10 bg-slate-800/50 backdrop-blur-sm transition-all duration-300 group"
+              aria-label="Instagram">
+              <svg class="w-6 h-6 text-slate-300 group-hover:text-pink-500 transition-colors" fill="currentColor"
+                viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+
+            <!-- Shopee -->
+            <a href="https://shopee.co.id/smartcoder.id" target="_blank"
+              class="social-icon w-12 h-12 rounded-full flex items-center justify-center border-2 border-slate-700/50 hover:border-orange-500 hover:bg-orange-500/10 bg-slate-800/50 backdrop-blur-sm transition-all duration-300 overflow-hidden"
+              aria-label="Shopee">
+              <img src="file/shoppe.png" alt="Shopee" class="w-7 h-7 object-contain">
+            </a>
+
+            <!-- Tokopedia -->
+            <a href="https://tokopedia.com/smartcoder" target="_blank"
+              class="social-icon w-12 h-12 rounded-full flex items-center justify-center border-2 border-slate-700/50 hover:border-green-500 hover:bg-green-500/10 bg-slate-800/50 backdrop-blur-sm transition-all duration-300 overflow-hidden"
+              aria-label="Tokopedia">
+              <img src="file/tokped.png" alt="Tokopedia" class="w-7 h-7 object-contain">
+            </a>
+
+            <!-- Lynk.ID -->
+            <a href="https://lynk.id/smartcoder" target="_blank"
+              class="social-icon w-12 h-12 rounded-full flex items-center justify-center border-2 border-cyan-400/30 hover:border-cyan-400 hover:bg-cyan-400/10 transition-all duration-300 overflow-hidden"
+              style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);" aria-label="Lynk.ID">
+              <img src="file/logo lynk.jpeg" alt="Lynk.ID"
+                class="w-7 h-7 object-contain brightness-125 mix-blend-screen">
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile/Tablet Layout -->
+        <div class="md:hidden">
+          <!-- Social Media Icons - Top -->
+          <div class="flex items-center justify-center gap-3 mb-6">
+            <!-- TikTok -->
+            <a href="https://tiktok.com/@smartcoder.id" target="_blank"
+              class="social-icon w-11 h-11 rounded-full flex items-center justify-center border-2 border-slate-700/50 hover:border-blue-neon hover:bg-blue-neon/10 bg-slate-800/50 backdrop-blur-sm transition-all duration-300"
+              aria-label="TikTok">
+              <svg class="w-5 h-5 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/smartcoder.id" target="_blank"
+              class="social-icon w-11 h-11 rounded-full flex items-center justify-center border-2 border-slate-700/50 hover:border-pink-500 hover:bg-pink-500/10 bg-slate-800/50 backdrop-blur-sm transition-all duration-300"
+              aria-label="Instagram">
+              <svg class="w-5 h-5 text-slate-300" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+
+            <!-- Shopee -->
+            <a href="https://shopee.co.id/smartcoder.id" target="_blank"
+              class="social-icon w-11 h-11 rounded-full flex items-center justify-center border-2 border-slate-700/50 hover:border-orange-500 hover:bg-orange-500/10 bg-slate-800/50 backdrop-blur-sm transition-all duration-300 overflow-hidden"
+              aria-label="Shopee">
+              <img src="file/shoppe.png" alt="Shopee" class="w-6 h-6 object-contain">
+            </a>
+
+            <!-- Tokopedia -->
+            <a href="https://tokopedia.com/smartcoder" target="_blank"
+              class="social-icon w-11 h-11 rounded-full flex items-center justify-center border-2 border-slate-700/50 hover:border-green-500 hover:bg-green-500/10 bg-slate-800/50 backdrop-blur-sm transition-all duration-300 overflow-hidden"
+              aria-label="Tokopedia">
+              <img src="file/tokped.png" alt="Tokopedia" class="w-6 h-6 object-contain">
+            </a>
+
+            <!-- Lynk.ID - FIXED: Sama dengan Desktop -->
+            <a href="https://lynk.id/smartcoder" target="_blank"
+              class="social-icon w-11 h-11 rounded-full flex items-center justify-center border-2 border-cyan-400/30 hover:border-cyan-400 hover:bg-cyan-400/10 transition-all duration-300 overflow-hidden"
+              style="background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);" aria-label="Lynk.ID">
+              <img src="file/logo lynk.jpeg" alt="Lynk.ID"
+                class="w-7 h-7 object-contain brightness-125 mix-blend-screen">
+            </a>
+          </div>
+
+          <!-- Copyright Text - Bottom -->
+          <div class="text-center">
+            <p class="text-xs text-slate-200">
+              &copy; <span class="text-blue-neon font-semibold">SmartCoder.id</span>
+            </p>
+            <p class="text-[10px] text-slate-400 mt-1">
+              "Inspiring innovation and creativity"
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+
+
+
+  <!-- FULLSCREEN MODAL -->
+  <div id="fullscreenModal" class="fullscreen-modal">
+    <button class="fullscreen-close" onclick="closeFullscreen()" aria-label="Close fullscreen">✕</button>
+    <img id="fullscreenImage" src="" alt="Fullscreen view" style="display: none;">
+    <video id="fullscreenVideo" controls style="display: none;">
+      <source src="" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- AOS & Custom Scripts -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 50,
+      easing: 'ease-out-cubic'
+    });
+
+    // ============================================
+    // MOBILE SCROLL ANIMATION - ENHANCED
+    // ============================================
+    let lastScrollTop = 0;
+    let scrollTimeout;
+    const mobileAnimateElements = document.querySelectorAll('.mobile-scroll-animate');
+
+    function handleMobileScroll() {
+      // Only on mobile
+      if (window.innerWidth > 768) return;
+
+      const currentScroll = window.pageYOffset;
+      const scrollDirection = currentScroll > lastScrollTop ? 'down' : 'up';
+
+      // Clear existing classes
+      mobileAnimateElements.forEach(el => {
+        el.classList.remove('scroll-up', 'scroll-down');
+      });
+
+      // Add new class based on direction
+      if (Math.abs(currentScroll - lastScrollTop) > 10) { // Threshold untuk menghindari jittering
+        mobileAnimateElements.forEach(el => {
+          if (scrollDirection === 'down') {
+            el.classList.add('scroll-down');
+          } else {
+            el.classList.add('scroll-up');
+          }
+        });
+
+        // Reset after animation
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          mobileAnimateElements.forEach(el => {
+            el.classList.remove('scroll-up', 'scroll-down');
+          });
+        }, 300);
+      }
+
+      lastScrollTop = currentScroll;
+    }
+
+    // Listen to scroll only on mobile
+    if (window.innerWidth <= 768) {
+      window.addEventListener('scroll', handleMobileScroll, { passive: true });
+    }
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+      menuBtn.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close mobile menu when clicking links
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuBtn.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // ============================================
+    // FULLSCREEN IMAGE/VIDEO FUNCTIONS
+    // ============================================
+    function openFullscreen(src, type) {
+      const modal = document.getElementById('fullscreenModal');
+      const img = document.getElementById('fullscreenImage');
+      const video = document.getElementById('fullscreenVideo');
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+
+      if (type === 'image') {
+        img.src = src;
+        img.style.display = 'block';
+        video.style.display = 'none';
+        video.pause();
+      } else if (type === 'video') {
+        video.querySelector('source').src = src;
+        video.load();
+        video.style.display = 'block';
+        img.style.display = 'none';
+      }
+    }
+
+    function closeFullscreen() {
+      const modal = document.getElementById('fullscreenModal');
+      const img = document.getElementById('fullscreenImage');
+      const video = document.getElementById('fullscreenVideo');
+
+      modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+
+      // Reset
+      img.src = '';
+      video.querySelector('source').src = '';
+      video.pause();
+    }
+
+    // Close on outside click
+    document.getElementById('fullscreenModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeFullscreen();
+      }
+    });
+
+    // Close on ESC key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeFullscreen();
+      }
+    });
+
+    // ============================================
+    // NAVBAR SCROLL EFFECT
+    // ============================================
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+
+      if (currentScroll > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

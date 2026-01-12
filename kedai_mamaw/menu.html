@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Lengkap - Kedai Mie Mamaw</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --merah: #E63946;
+            --merah-gelap: #C1121F;
+            --merah-terang: #FF4757;
+            --kuning: #FFD166;
+            --kuning-muda: #FFF3D0;
+            --putih: #FDFDFD;
+            --hitam: #333333;
+            --abu: #666;
+            --shadow: 0 10px 30px rgba(230, 57, 70, 0.15);
+            --shadow-lg: 0 20px 60px rgba(230, 57, 70, 0.25);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Enhanced Header */
+        .menu-header {
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.95), rgba(193, 18, 31, 0.95));
+            backdrop-filter: blur(10px);
+            padding: 3rem 5%;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1600') center/cover;
+            opacity: 0.1;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .menu-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            font-family: 'Playfair Display', serif;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-header p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .back-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Category Filter */
+        .category-filter {
+            max-width: 1400px;
+            margin: -2rem auto 3rem;
+            padding: 0 5%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            color: var(--hitam);
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-btn i {
+            font-size: 1.1rem;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--merah), var(--merah-gelap));
+            color: white;
+            box-shadow: 0 5px 20px rgba(230, 57, 70, 0.4);
+        }
+
+        /* Main Container */
+        .menu-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5% 5rem;
+        }
+
+        /* Category Section */
+        .menu-category {
+            margin-bottom: 5rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .category-icon-large {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--kuning), #ffc233);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--merah);
+            box-shadow: 0 8px 25px rgba(255, 209, 102, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .category-title {
+            color: var(--merah);
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            line-height: 1.2;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--merah), var(--kuning));
+            border-radius: 5px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Menu Item Card */
+        .menu-item {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.05), rgba(255, 209, 102, 0.05));
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-15px) rotate(-1deg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-item-img-container {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .menu-item-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-item:hover .menu-item-img {
+            transform: scale(1.15) rotate(2deg);
+        }
+
+        .badge-container {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .badge {
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .badge-popular {
+            background: linear-gradient(135deg, var(--kuning), #ffc233);
+            color: var(--hitam);
+        }
+
+        .badge-new {
+            background: linear-gradient(135deg, #FF6B6B, #FF4757);
+            color: white;
+        }
+
+        .badge-hot {
+            background: linear-gradient(135deg, #FF4757, #E63946);
+            color: white;
+        }
+
+        .menu-item-details {
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-name {
+            color: var(--merah);
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.3;
+        }
+
+        .item-price {
+            font-weight: 800;
+            color: var(--hitam);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .item-price::before {
+            content: 'Rp';
+            font-size: 1.1rem;
+            margin-right: 5px;
+            color: var(--merah);
+            opacity: 0.8;
+        }
+
+        .item-desc {
+            color: var(--abu);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .order-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--merah), var(--merah-gelap));
+            color: white;
+            padding: 0.9rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.5);
+        }
+
+        .cart-btn {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--kuning-muda), #fff8e1);
+            color: var(--merah);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 209, 102, 0.3);
+        }
+
+        .cart-btn:hover {
+            background: linear-gradient(135deg, var(--kuning), #ffc233);
+            transform: translateY(-3px) rotate(15deg);
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.5);
+        }
+
+        /* Floating Elements */
+        .floating-cart {
+            position: fixed;
+            bottom: 8rem;
+            right: 2rem;
+            width: 70px;
+            height: 70px;
+            background: white;
+            color: var(--merah);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            z-index: 999;
+            cursor: pointer;
+            transition: var(--transition);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-cart:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--merah);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(230, 57, 70, 0.5);
+        }
+
+        .floating-wa {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            text-decoration: none;
+            transition: var(--transition);
+            animation: float 3s ease-in-out infinite 0.5s;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.2) rotate(15deg);
+            box-shadow: 0 15px 50px rgba(37, 211, 102, 0.7);
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-modal.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--kuning-muda), #fff8e1);
+        }
+
+        .cart-header h3 {
+            color: var(--merah);
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--merah);
+            transition: var(--transition);
+        }
+
+        .close-cart:hover {
+            transform: rotate(90deg);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #f5f5f5;
+        }
+
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--hitam);
+        }
+
+        .cart-item-note {
+            font-size: 0.8rem;
+            color: #999;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--merah);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--merah);
+            background: white;
+            color: var(--merah);
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--merah);
+            color: white;
+        }
+
+        .quantity-input {
+            width: 50px;
+            height: 32px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .remove-item {
+            margin-left: auto;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            color: var(--merah);
+            transform: scale(1.2);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #999;
+        }
+
+        .empty-cart i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .cart-footer {
+            padding: 2rem;
+            border-top: 2px solid #f0f0f0;
+            background: #f9f9f9;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--hitam);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--merah), var(--merah-gelap));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Image Modal */
+        .image-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .image-modal.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-image {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 20px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 50px;
+            color: white;
+            font-size: 4rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg) scale(1.2);
+            color: var(--kuning);
+        }
+
+        /* Order Modal */
+        .order-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .order-modal.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .order-modal-content {
+            background: white;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 550px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        .order-modal-title {
+            color: var(--merah);
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+        }
+
+        .order-modal-price {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--hitam);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--hitam);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--merah);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .order-modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .order-modal-btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .order-modal-btn-primary {
+            background: linear-gradient(135deg, var(--merah), var(--merah-gelap));
+            color: white;
+        }
+
+        .order-modal-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        .order-modal-btn-secondary {
+            background: #f5f5f5;
+            color: var(--hitam);
+        }
+
+        .order-modal-btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        /* Cart Notification */
+        .cart-notification {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(150%);
+            background: linear-gradient(135deg, var(--merah), var(--merah-gelap));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.5);
+            z-index: 1000;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-weight: 600;
+        }
+
+        .cart-notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .menu-header p {
+                font-size: 1.1rem;
+            }
+
+            .category-filter {
+                margin: -1rem auto 2rem;
+            }
+
+            .filter-buttons {
+                padding: 1rem;
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .category-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .category-icon-large {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+
+            .category-title {
+                font-size: 2rem;
+            }
+
+            .cart-modal {
+                width: 100%;
+            }
+
+            .floating-cart {
+                bottom: 8.5rem;
+                right: 1.5rem;
+                width: 60px;
+                height: 60px;
+            }
+
+            .floating-wa {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 60px;
+                height: 60px;
+            }
+
+            .order-modal-content {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-header {
+                padding: 2rem 4%;
+            }
+
+            .menu-header h1 {
+                font-size: 2rem;
+            }
+
+            .menu-header p {
+                font-size: 1rem;
+            }
+
+            .category-title {
+                font-size: 1.7rem;
+            }
+
+            .item-name {
+                font-size: 1.4rem;
+            }
+
+            .item-price {
+                font-size: 1.5rem;
+            }
+
+            .close-modal {
+                top: 20px;
+                right: 30px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="menu-header">
+        <h1>🍜 Menu Lengkap Kedai Mie Mamaw</h1>
+        <p>"Rasakan kenikmatan makanan spesial kami dengan bumbu rahasia yang autentik"</p>
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i> Kembali ke Beranda
+        </a>
+    </header>
+
+    <!-- Category Filter -->
+    <section class="category-filter">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">
+                <i class="fas fa-border-all"></i> Semua Menu
+            </button>
+            <button class="filter-btn" data-category="mie">
+                <i class="fas fa-bowl-rice"></i> Mie
+            </button>
+            <button class="filter-btn" data-category="pangsit">
+                <i class="fas fa-cookie-bite"></i> Pangsit
+            </button>
+            <button class="filter-btn" data-category="udang">
+                <i class="fas fa-fish"></i> Udang
+            </button>
+            <button class="filter-btn" data-category="bakso">
+                <i class="fas fa-circle-dot"></i> Bakso
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Menu Container -->
+    <main class="menu-container">
+        <!-- Category: Mie -->
+        <section class="menu-category" data-category="mie">
+            <div class="category-header">
+                <div class="category-icon-large">
+                    <i class="fas fa-bowl-rice"></i>
+                </div>
+                <h2 class="category-title">Zona Resmi Pencinta Mie MAMAW!</h2>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Mie Jeubew -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/miejbw.png')">
+                        <img src="img/miejbw.png" alt="Mie Jeubew" class="menu-item-img">
+                        <div class="badge-container">
+                            <span class="badge badge-popular">⭐ Best Seller</span>
+                        </div>
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Mie Jeubew</h3>
+                        <p class="item-price">12.000</p>
+                        <p class="item-desc">"Mie gurih khas Mamaw dengan sentuhan rempah pilihan. Rasanya nendang, pedasnya ngangenin, cocok buat pencinta mie sejati!"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Mie Jeubew', 12000, 'img/miejbw.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Mie Jeubew', 12000, 'img/miejbw.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mie Rakyat Pedas Asin -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/mie pedas asin.png')">
+                        <img src="img/mie pedas asin.png" alt="Mie Rakyat Pedas Asin" class="menu-item-img">
+                        <div class="badge-container">
+                            <span class="badge badge-hot">🔥 Hot Item</span>
+                        </div>
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Mie Rakyat Pedas Asin</h3>
+                        <p class="item-price">12.000</p>
+                        <p class="item-desc">"Mie pedas gurih dengan bumbu asin khas rumahan yang bikin nagih. Memiliki Level Kepedasan 1-10"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Mie Rakyat Pedas Asin', 12000, 'img/mie pedas asin.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Mie Rakyat Pedas Asin', 12000, 'img/mie pedas asin.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mie Rakyat Pedas Manis -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/mie jbw2.png')">
+                        <img src="img/mie jbw2.png" alt="Mie Rakyat Pedas Manis" class="menu-item-img">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Mie Rakyat Pedas Manis</h3>
+                        <p class="item-price">12.000</p>
+                        <p class="item-desc">"Perpaduan pedas dan manis dalam satu mangkuk! Mie ini disajikan dengan saus spesial Mamaw, Memiliki Level Kepedasan 1-10"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Mie Rakyat Pedas Manis', 12000, 'img/mie jbw2.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Mie Rakyat Pedas Manis', 12000, 'img/mie jbw2.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mie Ramen -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/mie ramen.png')">
+                        <img src="img/mie ramen.png" alt="Mie Ramen" class="menu-item-img">
+                        <div class="badge-container">
+                            <span class="badge badge-new">✨ New</span>
+                        </div>
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Mie Ramen</h3>
+                        <p class="item-price">15.000</p>
+                        <p class="item-desc">"Ramen khas Jepang dengan sentuhan lokal. Kuah gurih, mie kenyal, lengkap dengan full topping, telur dan chicken katsu!"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Mie Ramen', 15000, 'img/mie ramen.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Mie Ramen', 15000, 'img/mie ramen.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category: Pangsit -->
+        <section class="menu-category" data-category="pangsit">
+            <div class="category-header">
+                <div class="category-icon-large">
+                    <i class="fas fa-cookie-bite"></i>
+                </div>
+                <h2 class="category-title">Bukan Pangsit Biasa, Ini Pangsit Legenda!</h2>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Wonton Chilli Oil -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/pangsit2.png')">
+                        <img src="img/pangsit2.png" alt="Wonton Chilli Oil" class="menu-item-img">
+                        <div class="badge-container">
+                            <span class="badge badge-popular">⭐ Favorit</span>
+                        </div>
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Wonton Chilli Oil</h3>
+                        <p class="item-price">12.000</p>
+                        <p class="item-desc">"Pangsit rebus isi daging ayam pilihan, disiram minyak cabai khas Mamaw yang wangi dan pedasnya nampol! Gurih, pedas, dan nagih dalam satu suapan! Memiliki Level Kepedasan 1-5"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Wonton Chilli Oil', 12000, 'img/pangsit2.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Wonton Chilli Oil', 12000, 'img/pangsit2.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wonton Soup -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/wonton soup.png')">
+                        <img src="img/wonton soup.png" alt="Wonton Soup" class="menu-item-img">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Wonton Soup</h3>
+                        <p class="item-price">12.000</p>
+                        <p class="item-desc">"Pangsit isi ayam yang lembut, disajikan dalam kuah kaldu sapi bening gurih, hangat, dan nyaman di perut. Cocok buat cuaca dingin atau mood yang butuh pelukan rasa!"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Wonton Soup', 12000, 'img/wonton soup.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Wonton Soup', 12000, 'img/wonton soup.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category: Udang -->
+        <section class="menu-category" data-category="udang">
+            <div class="category-header">
+                <div class="category-icon-large">
+                    <i class="fas fa-fish"></i>
+                </div>
+                <h2 class="category-title">Rasa Udang MAMAW? Auto Candu!</h2>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Udang Rambutan -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/udang rambutan.png')">
+                        <img src="img/udang rambutan.png" alt="Udang Rambutan" class="menu-item-img">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Udang Rambutan</h3>
+                        <p class="item-price">12.000</p>
+                        <p class="item-desc">"Udang pilihan dibalut mie renyah menyerupai rambut rambutan, digoreng hingga keemasan. Renyah di luar, juicy di dalam - camilan premium yang bikin nagih! Berisi 3 pcs"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Udang Rambutan', 12000, 'img/udang rambutan.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Udang Rambutan', 12000, 'img/udang rambutan.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Udang Keju -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/udang.png')">
+                        <img src="img/udang.png" alt="Udang Keju" class="menu-item-img">
+                        <div class="badge-container">
+                            <span class="badge badge-new">✨ New</span>
+                        </div>
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Udang Keju</h3>
+                        <p class="item-price">12.000</p>
+                        <p class="item-desc">"Perpaduan udang segar dan keju meleleh dalam balutan renyah yang gurih. Sekali gigit, lumer di mulut - rasa mewah yang bikin jatuh cinta! Berisi 3 pcs"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Udang Keju', 12000, 'img/udang.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Udang Keju', 12000, 'img/udang.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category: Bakso -->
+        <section class="menu-category" data-category="bakso">
+            <div class="category-header">
+                <div class="category-icon-large">
+                    <i class="fas fa-circle-dot"></i>
+                </div>
+                <h2 class="category-title">MAMAW Bakso — Isi Hari Makan Baso Rasa Juara!</h2>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Bakso Urat Keju Sambel Mercon -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/baso2.png')">
+                        <img src="img/baso2.png" alt="Bakso Urat Keju Sambel Mercon" class="menu-item-img">
+                        <div class="badge-container">
+                            <span class="badge badge-hot">🔥 Hot & Spicy</span>
+                        </div>
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Bakso Urat Keju Sambel Mercon</h3>
+                        <p class="item-price">13.000</p>
+                        <p class="item-desc">"Bakso urat isi keju lumer, disiram sambel mercon khas Mamaw yang super pedas dan nendang! Cocok buat pencinta pedas ekstrem - siap-siap keringetan puas!"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Bakso Urat Keju Sambel Mercon', 13000, 'img/baso2.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Bakso Urat Keju Sambel Mercon', 13000, 'img/baso2.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bakso Urat Keju Chilli Oil -->
+                <div class="menu-item">
+                    <div class="menu-item-img-container" onclick="showImageModal('img/baso1.png')">
+                        <img src="img/baso1.png" alt="Bakso Urat Keju Chilli Oil" class="menu-item-img">
+                    </div>
+                    <div class="menu-item-details">
+                        <h3 class="item-name">Bakso Urat Keju Chilli Oil</h3>
+                        <p class="item-price">13.000</p>
+                        <p class="item-desc">"Bakso urat berisi keju gurih yang meleleh di dalam, disajikan dengan minyak cabai aromatik racikan spesial Mamaw. Gurih, pedas, dan bikin pengen nambah!"</p>
+                        <div class="item-actions">
+                            <button class="order-btn" onclick="showOrderModal('Bakso Urat Keju Chilli Oil', 13000, 'img/baso1.png')">
+                                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                            <button class="cart-btn" onclick="showOrderModal('Bakso Urat Keju Chilli Oil', 13000, 'img/baso1.png')">
+                                <i class="fas fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6285972842296" class="floating-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Floating Cart -->
+    <div class="floating-cart" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>🛒 Keranjang Belanja</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Keranjang belanja kosong</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">Rp 0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div class="image-modal" id="imageModal">
+        <span class="close-modal" onclick="hideImageModal()">&times;</span>
+        <img src="" alt="Enlarged view" class="modal-image" id="modalImage">
+    </div>
+
+    <!-- Order Modal -->
+    <div class="order-modal" id="orderModal">
+        <div class="order-modal-content">
+            <h3 class="order-modal-title" id="orderItemName"></h3>
+            <p class="order-modal-price" id="orderItemPrice"></p>
+            
+            <form id="orderForm">
+                <input type="hidden" id="orderItemImage">
+                
+                <div class="form-group">
+                    <label for="orderQuantity">Jumlah:</label>
+                    <input type="number" id="orderQuantity" min="1" value="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="orderNote">Catatan Khusus (optional):</label>
+                    <textarea id="orderNote" placeholder="Contoh: Pedas level 3, Tidak pakai daun bawang, dll"></textarea>
+                </div>
+                
+                <div class="order-modal-actions">
+                    <button type="button" class="order-modal-btn order-modal-btn-secondary" onclick="hideOrderModal()">
+                        Batal
+                    </button>
+                    <button type="submit" class="order-modal-btn order-modal-btn-primary">
+                        <i class="fas fa-cart-plus"></i> Tambah ke Keranjang
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Cart Notification -->
+    <div class="cart-notification" id="cartNotification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText"></span>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        let currentOrderItem = null;
+
+        // Load cart from localStorage
+        if (localStorage.getItem('cart')) {
+            cart = JSON.parse(localStorage.getItem('cart'));
+            updateCartUI();
+        }
+
+        // Category Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const categories = document.querySelectorAll('.menu-category');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.dataset.category;
+                
+                // Update active button
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Show/hide categories
+                categories.forEach(cat => {
+                    if (category === 'all' || cat.dataset.category === category) {
+                        cat.style.display = 'block';
+                        cat.style.animation = 'fadeIn 0.6s ease-out';
+                    } else {
+                        cat.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Order Modal
+        function showOrderModal(name, price, image) {
+            currentOrderItem = { name, price, image };
+            
+            document.getElementById('orderItemName').textContent = name;
+            document.getElementById('orderItemPrice').textContent = `Rp ${price.toLocaleString('id-ID')}`;
+            document.getElementById('orderItemImage').value = image;
+            document.getElementById('orderQuantity').value = 1;
+            document.getElementById('orderNote').value = '';
+            
+            document.getElementById('orderModal').classList.add('show');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function hideOrderModal() {
+            document.getElementById('orderModal').classList.remove('show');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // Handle order form submission
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const quantity = parseInt(document.getElementById('orderQuantity').value);
+            const note = document.getElementById('orderNote').value;
+            const { name, price, image } = currentOrderItem;
+            
+            // Add to cart with note
+            const existingItem = cart.find(item => item.name === name && item.note === note);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: quantity,
+                    note: note || ''
+                });
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update UI
+            updateCartUI();
+            
+            // Show notification
+            showCartNotification(name);
+            
+            hideOrderModal();
+        });
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            let count = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Keranjang belanja kosong</p>
+                    </div>`;
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price * item.quantity;
+                    count += item.quantity;
+
+                    const cartItem = document.createElement('div');
+                    cartItem.classList.add('cart-item');
+                    cartItem.innerHTML = `
+                        <img src="${item.image}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            ${item.note ? `<div class="cart-item-note">Catatan: ${item.note}</div>` : ''}
+                            <div class="cart-item-price">Rp ${item.price.toLocaleString('id-ID')}</div>
+                            <div class="cart-item-actions">
+                                <button class="quantity-btn" onclick="changeQuantity(${index}, -1)">-</button>
+                                <input class="quantity-input" type="text" value="${item.quantity}" readonly>
+                                <button class="quantity-btn" onclick="changeQuantity(${index}, 1)">+</button>
+                                <span class="remove-item" onclick="removeItem(${index})">&times;</span>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(cartItem);
+                });
+            }
+
+            cartCount.textContent = count;
+            cartTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function changeQuantity(index, delta) {
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            let message = "Halo Kedai Mie Mamaw! Saya ingin memesan:\n\n";
+            let total = 0;
+
+            cart.forEach(item => {
+                message += `• ${item.name} x${item.quantity} = Rp ${(item.price * item.quantity).toLocaleString('id-ID')}`;
+                if (item.note) {
+                    message += ` (${item.note})`;
+                }
+                message += `\n`;
+                total += item.price * item.quantity;
+            });
+
+            message += `\nTotal: Rp ${total.toLocaleString('id-ID')}\n\nTerima kasih! 😊`;
+            
+            const whatsappURL = `https://wa.me/6285972842296?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Image Modal
+        function showImageModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = imageSrc;
+            modal.classList.add('show');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function hideImageModal() {
+            document.getElementById('imageModal').classList.remove('show');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // Cart Notification
+        function showCartNotification(itemName) {
+            const notification = document.getElementById('cartNotification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = `${itemName} ditambahkan ke keranjang!`;
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modals when clicking on overlay
+        document.getElementById('overlay').addEventListener('click', function() {
+            hideImageModal();
+            hideOrderModal();
+            document.getElementById('cartModal').classList.remove('open');
+            this.classList.remove('active');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

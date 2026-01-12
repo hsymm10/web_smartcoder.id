@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🏁 Turbo Race Challenge</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #F7931E;
+            --dark: #2C3E50;
+            --light: #ECF0F1;
+            --success: #00D9A3;
+            --danger: #E74C3C;
+            --gradient-bg: linear-gradient(135deg, #667EEA 0%, #764BA2 50%, #F093FB 100%);
+            --gradient-card: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            --shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--gradient-bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            z-index: 1;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 20px;
+            background: var(--gradient-card);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Setup Modal */
+        .modal {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+
+        .modal h2 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .mode-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .mode-btn {
+            padding: 18px;
+            border: 3px solid var(--light);
+            background: white;
+            border-radius: 18px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--dark);
+        }
+
+        .mode-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mode-btn.selected {
+            background: var(--gradient-card);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--light);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255,107,53,0.1);
+        }
+
+        .difficulty-select {
+            margin-bottom: 25px;
+        }
+
+        .difficulty-select h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .difficulty-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .diff-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--light);
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .diff-btn:active {
+            transform: scale(0.95);
+        }
+
+        .diff-btn.selected {
+            background: var(--gradient-card);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .start-game-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-card);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-game-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Game Container */
+        .game-container {
+            display: none;
+        }
+
+        /* Score Board */
+        .score-board {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .player-card {
+            background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+            padding: 20px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(79,172,254,0.3);
+        }
+
+        .player-card:nth-child(2) {
+            background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+            box-shadow: 0 4px 15px rgba(245,87,108,0.3);
+        }
+
+        .player-card .name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .player-card .timer {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        .player-card .score {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Instructions */
+        .instructions {
+            background: linear-gradient(135deg, #FFEAA7 0%, #FDCB6E 100%);
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .instructions h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        .instructions p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .key-hint {
+            display: inline-block;
+            background: white;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Race Track */
+        .race-track {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin: 25px 0;
+            box-shadow: inset 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .lane {
+            position: absolute;
+            width: 100%;
+            height: 50%;
+            border-bottom: 3px dashed rgba(255,255,255,0.2);
+        }
+
+        .lane:nth-child(2) {
+            top: 50%;
+            border-bottom: none;
+        }
+
+        .player {
+            position: absolute;
+            font-size: 50px;
+            transition: left 0.2s ease-out;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+            z-index: 10;
+        }
+
+        .player.p1 {
+            top: 15%;
+            left: 10px;
+        }
+
+        .player.p2 {
+            top: 60%;
+            left: 10px;
+        }
+
+        .finish-line {
+            position: absolute;
+            right: 10px;
+            top: 0;
+            width: 6px;
+            height: 100%;
+            background: repeating-linear-gradient(
+                45deg,
+                white,
+                white 10px,
+                black 10px,
+                black 20px
+            );
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        /* Result */
+        .result {
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 20px 0;
+            min-height: 60px;
+            background: var(--gradient-card);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Mobile Controls */
+        .mobile-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .mobile-btn {
+            padding: 20px;
+            background: var(--gradient-card);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,107,53,0.3);
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .mobile-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mobile-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Control Buttons */
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .ctrl-btn {
+            padding: 14px;
+            background: white;
+            border: 2px solid var(--light);
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--dark);
+        }
+
+        .ctrl-btn:active {
+            transform: scale(0.95);
+        }
+
+        .ctrl-btn:hover {
+            background: var(--gradient-card);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                border-radius: 20px;
+            }
+
+            .modal-content {
+                padding: 25px;
+            }
+
+            .mode-select {
+                grid-template-columns: 1fr;
+            }
+
+            .race-track {
+                height: 200px;
+            }
+
+            .player {
+                font-size: 40px;
+            }
+
+            .result {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes celebration {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .celebrate {
+            animation: celebration 0.5s ease-in-out 3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Setup Modal -->
+    <div class="modal" id="setupModal">
+        <div class="modal-content">
+            <h2>🏁 Race Setup</h2>
+
+            <div class="mode-select">
+                <button class="mode-btn selected" id="singleMode">
+                    🤖 VS Computer
+                </button>
+                <button class="mode-btn" id="multiMode">
+                    👥 2 Players
+                </button>
+            </div>
+
+            <div class="input-group">
+                <label for="player1Name">👤 Player 1 Name</label>
+                <input type="text" id="player1Name" placeholder="Enter your name" maxlength="12">
+            </div>
+
+            <div class="input-group" id="player2Group" style="display: none;">
+                <label for="player2Name">👤 Player 2 Name</label>
+                <input type="text" id="player2Name" placeholder="Enter player 2 name" maxlength="12">
+            </div>
+
+            <div class="difficulty-select" id="difficultyGroup">
+                <h3>⚡ Computer Difficulty</h3>
+                <div class="difficulty-btns">
+                    <button class="diff-btn selected" data-diff="easy">😊 Easy</button>
+                    <button class="diff-btn" data-diff="medium">😎 Medium</button>
+                    <button class="diff-btn" data-diff="hard">🔥 Hard</button>
+                </div>
+            </div>
+
+            <button class="start-game-btn" id="startBtn">Start Race! 🚀</button>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div class="container game-container" id="gameContainer">
+        <h1>🏁 Turbo Race Challenge</h1>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>📖 How to Play</h3>
+            <p id="instructionText">
+                Press <span class="key-hint">A</span> for Player 1 and <span class="key-hint">L</span> for Player 2<br>
+                or use the buttons below to race! 🏎️💨
+            </p>
+        </div>
+
+        <!-- Score Board -->
+        <div class="score-board">
+            <div class="player-card">
+                <div class="name" id="p1Name">Player 1</div>
+                <div class="timer" id="p1Timer">0.00s</div>
+                <div class="score">Wins: <span id="p1Score">0</span></div>
+            </div>
+            <div class="player-card">
+                <div class="name" id="p2Name">Computer</div>
+                <div class="timer" id="p2Timer">0.00s</div>
+                <div class="score">Wins: <span id="p2Score">0</span></div>
+            </div>
+        </div>
+
+        <!-- Race Track -->
+        <div class="race-track" id="raceTrack">
+            <div class="lane"></div>
+            <div class="lane"></div>
+            <div class="player p1" id="player1">🏎️</div>
+            <div class="player p2" id="player2">🏎️</div>
+            <div class="finish-line"></div>
+        </div>
+
+        <!-- Result -->
+        <div class="result" id="result"></div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls">
+            <button class="mobile-btn" id="p1MobileBtn">
+                <div id="p1BtnText">PLAYER 1</div>
+                <div style="font-size: 0.9rem; opacity: 0.9;">Press A</div>
+            </button>
+            <button class="mobile-btn" id="p2MobileBtn">
+                <div id="p2BtnText">PLAYER 2</div>
+                <div style="font-size: 0.9rem; opacity: 0.9;">Press L</div>
+            </button>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="controls">
+            <button class="ctrl-btn" id="resetBtn">🔄 New Race</button>
+            <button class="ctrl-btn" id="soundBtn">🔊 Sound: ON</button>
+            <button class="ctrl-btn" id="settingsBtn">⚙️ Settings</button>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="moveSound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-game-jump-coin-216.mp3"></audio>
+    <audio id="winSound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3"></audio>
+
+    <script>
+        // Game State
+        let gameMode = 'single'; // 'single' or 'multi'
+        let difficulty = 'easy'; // 'easy', 'medium', 'hard'
+        let soundEnabled = true;
+        let gameActive = false;
+        let p1Position = 0;
+        let p2Position = 0;
+        let p1StartTime = 0;
+        let p2StartTime = 0;
+        let timerInterval = null;
+        let computerInterval = null;
+        let p1Score = 0;
+        let p2Score = 0;
+        let playerNames = {1: 'Player 1', 2: 'Computer'};
+
+        // Elements
+        const setupModal = document.getElementById('setupModal');
+        const gameContainer = document.getElementById('gameContainer');
+        const singleMode = document.getElementById('singleMode');
+        const multiMode = document.getElementById('multiMode');
+        const player2Group = document.getElementById('player2Group');
+        const difficultyGroup = document.getElementById('difficultyGroup');
+        const startBtn = document.getElementById('startBtn');
+        const player1Name = document.getElementById('player1Name');
+        const player2Name = document.getElementById('player2Name');
+        const diffBtns = document.querySelectorAll('.diff-btn');
+        const player1 = document.getElementById('player1');
+        const player2 = document.getElementById('player2');
+        const raceTrack = document.getElementById('raceTrack');
+        const result = document.getElementById('result');
+        const p1Timer = document.getElementById('p1Timer');
+        const p2Timer = document.getElementById('p2Timer');
+        const p1ScoreEl = document.getElementById('p1Score');
+        const p2ScoreEl = document.getElementById('p2Score');
+        const p1NameEl = document.getElementById('p1Name');
+        const p2NameEl = document.getElementById('p2Name');
+        const p1BtnText = document.getElementById('p1BtnText');
+        const p2BtnText = document.getElementById('p2BtnText');
+        const instructionText = document.getElementById('instructionText');
+        const p1MobileBtn = document.getElementById('p1MobileBtn');
+        const p2MobileBtn = document.getElementById('p2MobileBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const soundBtn = document.getElementById('soundBtn');
+        const settingsBtn = document.getElementById('settingsBtn');
+        const moveSound = document.getElementById('moveSound');
+        const winSound = document.getElementById('winSound');
+
+        // Mode Selection
+        singleMode.addEventListener('click', () => {
+            gameMode = 'single';
+            singleMode.classList.add('selected');
+            multiMode.classList.remove('selected');
+            player2Group.style.display = 'none';
+            difficultyGroup.style.display = 'block';
+        });
+
+        multiMode.addEventListener('click', () => {
+            gameMode = 'multi';
+            multiMode.classList.add('selected');
+            singleMode.classList.remove('selected');
+            player2Group.style.display = 'block';
+            difficultyGroup.style.display = 'none';
+        });
+
+        // Difficulty Selection
+        diffBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                diffBtns.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                difficulty = btn.getAttribute('data-diff');
+            });
+        });
+
+        // Start Game
+        startBtn.addEventListener('click', () => {
+            playerNames[1] = player1Name.value.trim() || 'Player 1';
+            playerNames[2] = gameMode === 'single' ? 'Computer' : (player2Name.value.trim() || 'Player 2');
+
+            p1NameEl.textContent = playerNames[1];
+            p2NameEl.textContent = playerNames[2];
+            p1BtnText.textContent = playerNames[1].toUpperCase();
+            p2BtnText.textContent = playerNames[2].toUpperCase();
+
+            if (gameMode === 'single') {
+                instructionText.innerHTML = `Press <span class="key-hint">A</span> or use button to race against the computer! 🤖`;
+                p2MobileBtn.style.display = 'none';
+            } else {
+                instructionText.innerHTML = `Press <span class="key-hint">A</span> for ${playerNames[1]} and <span class="key-hint">L</span> for ${playerNames[2]}<br>or use the buttons below! 🏎️💨`;
+                p2MobileBtn.style.display = 'block';
+            }
+
+            setupModal.style.display = 'none';
+            gameContainer.style.display = 'block';
+            resetGame();
+        });
+
+        // Reset Game
+        function resetGame() {
+            gameActive = true;
+            p1Position = 0;
+            p2Position = 0;
+            p1StartTime = 0;
+            p2StartTime = 0;
+            player1.style.left = '10px';
+            player2.style.left = '10px';
+            result.textContent = '';
+            p1Timer.textContent = '0.00s';
+            p2Timer.textContent = '0.00s';
+            player1.classList.remove('celebrate');
+            player2.classList.remove('celebrate');
+
+            if (timerInterval) clearInterval(timerInterval);
+            if (computerInterval) clearInterval(computerInterval);
+
+            p1MobileBtn.disabled = false;
+            p2MobileBtn.disabled = false;
+        }
+
+        // Move Player
+        function movePlayer(playerNum) {
+            if (!gameActive) return;
+
+            // Start timer on first move
+            if (playerNum === 1 && p1StartTime === 0) {
+                p1StartTime = Date.now();
+                startTimer();
+
+                // Start computer after player's first move in single mode
+                if (gameMode === 'single') {
+                    setTimeout(startComputer, 300);
+                }
+            } else if (playerNum === 2 && p2StartTime === 0) {
+                p2StartTime = Date.now();
+                if (!timerInterval) startTimer();
+            }
+
+            // Play sound
+            if (soundEnabled) {
+                moveSound.currentTime = 0;
+                moveSound.play();
+            }
+
+            // Move player
+            const moveDistance = 15;
+            const trackWidth = raceTrack.offsetWidth;
+            const finishLine = trackWidth - 80;
+
+            if (playerNum === 1) {
+                p1Position += moveDistance;
+                player1.style.left = p1Position + 'px';
+
+                if (p1Position >= finishLine) {
+                    endGame(1);
+                }
+            } else {
+                p2Position += moveDistance;
+                player2.style.left = p2Position + 'px';
+
+                if (p2Position >= finishLine) {
+                    endGame(2);
+                }
+            }
+        }
+
+        // Start Computer
+        function startComputer() {
+            if (!gameActive || gameMode !== 'single') return;
+
+            let speed;
+            switch(difficulty) {
+                case 'easy': speed = 800; break;
+                case 'medium': speed = 500; break;
+                case 'hard': speed = 300; break;
+            }
+
+            computerInterval = setInterval(() => {
+                if (gameActive && p2StartTime === 0) {
+                    p2StartTime = Date.now();
+                }
+                if (gameActive) {
+                    movePlayer(2);
+                }
+            }, speed);
+        }
+
+        // Start Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                if (p1StartTime > 0) {
+                    const elapsed = (Date.now() - p1StartTime) / 1000;
+                    p1Timer.textContent = elapsed.toFixed(2) + 's';
+                }
+                if (p2StartTime > 0) {
+                    const elapsed = (Date.now() - p2StartTime) / 1000;
+                    p2Timer.textContent = elapsed.toFixed(2) + 's';
+                }
+            }, 10);
+        }
+
+        // End Game
+        function endGame(winner) {
+            gameActive = false;
+            if (timerInterval) clearInterval(timerInterval);
+            if (computerInterval) clearInterval(computerInterval);
+
+            const winnerName = playerNames[winner];
+            const winnerEl = winner === 1 ? player1 : player2;
+            winnerEl.classList.add('celebrate');
+
+            result.textContent = `🏆 ${winnerName} Wins! 🏆`;
+
+            if (soundEnabled) {
+                winSound.play();
+            }
+
+            // Update score
+            if (winner === 1) {
+                p1Score++;
+                p1ScoreEl.textContent = p1Score;
+            } else {
+                p2Score++;
+                p2ScoreEl.textContent = p2Score;
+            }
+
+            p1MobileBtn.disabled = true;
+            p2MobileBtn.disabled = true;
+
+            // Confetti
+            if (typeof confetti !== 'undefined') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        // Keyboard Controls
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'a' || e.key === 'A') {
+                movePlayer(1);
+            } else if ((e.key === 'l' || e.key === 'L') && gameMode === 'multi') {
+                movePlayer(2);
+            }
+        });
+
+        // Mobile Button Controls
+        p1MobileBtn.addEventListener('click', () => movePlayer(1));
+        p1MobileBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            movePlayer(1);
+        }, { passive: false });
+
+        p2MobileBtn.addEventListener('click', () => movePlayer(2));
+        p2MobileBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            movePlayer(2);
+        }, { passive: false });
+
+        // Control Buttons
+        resetBtn.addEventListener('click', resetGame);
+
+        soundBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundBtn.textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+        });
+
+        settingsBtn.addEventListener('click', () => {
+            setupModal.style.display = 'flex';
+        });
+
+        // Load confetti library
+        if (typeof confetti === 'undefined') {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js';
+            document.head.appendChild(script);
+        }
+    </script>
+</body>
+</html>

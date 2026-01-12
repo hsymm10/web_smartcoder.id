@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catatan Keuangan - SmartCoder</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root { 
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #3b82f6;
+      --accent-light: #60a5fa;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #0f172a;
+      --text-light: #64748b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 40px rgba(0,0,0,0.1);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body { 
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      padding: 40px 32px;
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .header h1 {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 i {
+      font-size: 0.9em;
+      color: var(--accent-light);
+    }
+
+    .header p {
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    /* Card */
+    .card { 
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 32px);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .card-header i {
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .card-header h3 {
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 700;
+      color: var(--text);
+      flex: 1;
+    }
+
+    /* Form Grid */
+    .form-grid { 
+      display: grid;
+      gap: 20px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) { 
+      .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label { 
+      font-size: 0.875rem;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    label i {
+      font-size: 0.85em;
+      color: var(--accent);
+    }
+
+    input, select { 
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      font-size: 15px;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      background: var(--card-bg);
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    input::placeholder {
+      color: var(--text-light);
+      opacity: 0.7;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .btn-group.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .btn-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    button { 
+      padding: 14px 24px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button i {
+      font-size: 1em;
+    }
+
+    button.primary { 
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    button.secondary { 
+      background: linear-gradient(135deg, var(--success) 0%, #14b8a6 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    button.secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    button.danger { 
+      background: linear-gradient(135deg, var(--danger) 0%, #dc2626 100%);
+      color: white;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    button.danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    }
+
+    button.outline {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--text);
+    }
+
+    button.outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* Summary Stats */
+    .stats-grid { 
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) { 
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .stat-card { 
+      background: linear-gradient(135deg, var(--card-bg) 0%, var(--bg) 100%);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent);
+    }
+
+    .stat-card.income::before {
+      background: linear-gradient(90deg, var(--success) 0%, #14b8a6 100%);
+    }
+
+    .stat-card.expense::before {
+      background: linear-gradient(90deg, var(--danger) 0%, #dc2626 100%);
+    }
+
+    .stat-card.balance::before {
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .stat-label i {
+      font-size: 1.2em;
+    }
+
+    .stat-value {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    /* Table */
+    .table-container { 
+      overflow-x: auto;
+      margin-top: 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+    }
+
+    table { 
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: var(--card-bg);
+      min-width: 800px;
+    }
+
+    th, td { 
+      padding: 16px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th { 
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+
+    tbody tr:hover {
+      background: var(--bg);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .text-right { 
+      text-align: right; 
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* Badge */
+    .badge { 
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .badge.income { 
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+
+    .badge.expense { 
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+    }
+
+    .badge i {
+      font-size: 0.9em;
+    }
+
+    /* Action Buttons in Table */
+    .action-buttons { 
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-buttons button {
+      padding: 8px 14px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Helper Text */
+    .helper-text { 
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .helper-text i {
+      font-size: 0.9em;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-light);
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      opacity: 0.3;
+      margin-bottom: 16px;
+    }
+
+    .empty-state p {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 639px) {
+      body {
+        padding: 12px;
+      }
+
+      .header {
+        padding: 28px 20px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .action-buttons button {
+        width: 100%;
+      }
+
+      table {
+        font-size: 13px;
+      }
+
+      th, td {
+        padding: 12px 8px;
+      }
+    }
+
+    /* Loading Animation */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .loading {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* Smooth Transitions */
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-content">
+        <h1><i class="fas fa-wallet"></i> Catatan Keuangan</h1>
+        <p>Kelola pemasukan dan pengeluaran Anda dengan mudah dan rapi</p>
+      </div>
+    </div>
+
+    <!-- Form Input -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-file-invoice-dollar"></i>
+        <h3>Tambah / Edit Transaksi</h3>
+      </div>
+      
+      <div class="form-grid cols-3">
+        <div class="form-group">
+          <label><i class="far fa-calendar"></i> Tanggal</label>
+          <input type="date" id="date" />
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-exchange-alt"></i> Tipe</label>
+          <select id="type">
+            <option value="IN">Pemasukan</option>
+            <option value="OUT">Pengeluaran</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-tags"></i> Kategori</label>
+          <input id="category" placeholder="Contoh: Gaji, Makan, Transport" />
+        </div>
+      </div>
+
+      <div class="form-grid cols-2" style="margin-top: 20px;">
+        <div class="form-group">
+          <label><i class="fas fa-pencil-alt"></i> Deskripsi</label>
+          <input id="description" placeholder="Keterangan detail transaksi..." />
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-money-bill-wave"></i> Jumlah</label>
+          <input id="amountView" inputmode="numeric" placeholder="0" />
+          <input type="hidden" id="amount" />
+          <div class="helper-text">
+            <i class="fas fa-info-circle"></i>
+            Ketik angka saja, format Rupiah otomatis
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group cols-2">
+        <button id="saveBtn" class="primary">
+          <i class="fas fa-save"></i> Simpan Transaksi
+        </button>
+        <button id="resetFormBtn" class="outline">
+          <i class="fas fa-redo"></i> Reset Form
+        </button>
+      </div>
+      <input type="hidden" id="editId" />
+    </div>
+
+    <!-- Summary -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-chart-line"></i>
+        <h3>Ringkasan Keuangan</h3>
+      </div>
+      
+      <div class="stats-grid">
+        <div class="stat-card income">
+          <div class="stat-label">
+            <i class="fas fa-arrow-down"></i>
+            Total Pemasukan
+          </div>
+          <div class="stat-value" id="totalIn">Rp 0</div>
+        </div>
+        <div class="stat-card expense">
+          <div class="stat-label">
+            <i class="fas fa-arrow-up"></i>
+            Total Pengeluaran
+          </div>
+          <div class="stat-value" id="totalOut">Rp 0</div>
+        </div>
+        <div class="stat-card balance">
+          <div class="stat-label">
+            <i class="fas fa-balance-scale"></i>
+            Saldo
+          </div>
+          <div class="stat-value" id="balance">Rp 0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-filter"></i>
+        <h3>Filter & Pencarian</h3>
+      </div>
+      
+      <div class="form-grid cols-3">
+        <div class="form-group">
+          <label><i class="fas fa-search"></i> Cari</label>
+          <input id="q" placeholder="Cari kategori atau deskripsi..." />
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-exchange-alt"></i> Tipe</label>
+          <select id="filterType">
+            <option value="">Semua Transaksi</option>
+            <option value="IN">Pemasukan</option>
+            <option value="OUT">Pengeluaran</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label><i class="far fa-calendar-alt"></i> Periode</label>
+          <div class="form-grid cols-2" style="gap: 8px;">
+            <input type="date" id="from" placeholder="Dari" />
+            <input type="date" id="to" placeholder="Sampai" />
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group cols-2">
+        <button id="applyFilterBtn" class="primary">
+          <i class="fas fa-check"></i> Terapkan Filter
+        </button>
+        <button id="clearFilterBtn" class="outline">
+          <i class="fas fa-times"></i> Reset Filter
+        </button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-list"></i>
+        <h3>Daftar Transaksi</h3>
+      </div>
+
+      <div class="btn-group cols-3" style="margin-bottom: 20px;">
+        <button id="exportBtn" class="secondary">
+          <i class="fas fa-download"></i> Ekspor CSV
+        </button>
+        <button id="clearAllBtn" class="danger">
+          <i class="fas fa-trash-alt"></i> Hapus Semua
+        </button>
+        <div></div>
+      </div>
+
+      <div class="table-container">
+        <table id="table">
+          <thead>
+            <tr>
+              <th><i class="far fa-calendar"></i> Tanggal</th>
+              <th><i class="fas fa-exchange-alt"></i> Tipe</th>
+              <th><i class="fas fa-tags"></i> Kategori</th>
+              <th><i class="fas fa-file-alt"></i> Deskripsi</th>
+              <th class="text-right"><i class="fas fa-money-bill-wave"></i> Jumlah</th>
+              <th class="text-center"><i class="fas fa-cog"></i> Aksi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LS_KEY = 'cashbook.transactions.v3';
+    let transactions = [];
+
+    const nfID = new Intl.NumberFormat('id-ID');
+    function formatRupiahInteger(n) {
+      const val = Number(n || 0);
+      return nfID.format(Math.round(val));
+    }
+    function parseRupiahToInt(s) {
+      if (s == null) return 0;
+      const onlyDigits = String(s).replace(/[^\d]/g, '');
+      return Number(onlyDigits || 0);
+    }
+    function toIDRLabel(n) {
+      return 'Rp ' + formatRupiahInteger(n);
+    }
+
+    function load() {
+      try { transactions = JSON.parse(localStorage.getItem(LS_KEY)) || []; }
+      catch { transactions = []; }
+    }
+    function save() {
+      localStorage.setItem(LS_KEY, JSON.stringify(transactions));
+    }
+    function upsert(tx) {
+      const i = transactions.findIndex((t) => t.id === tx.id);
+      if (i >= 0) transactions[i] = tx; else transactions.push(tx);
+      save(); render();
+    }
+    function removeById(id) {
+      transactions = transactions.filter((t) => t.id !== id);
+      save(); render();
+    }
+    function calcSummary(list) {
+      const totalIn = list.filter(t => t.type === 'IN').reduce((s, t) => s + Number(t.amount || 0), 0);
+      const totalOut = list.filter(t => t.type === 'OUT').reduce((s, t) => s + Number(t.amount || 0), 0);
+      return { totalIn, totalOut, balance: totalIn - totalOut };
+    }
+    function filteredData() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const ft = document.getElementById('filterType').value;
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+      return transactions.filter(t => {
+        const hitText = !q || (t.category || '').toLowerCase().includes(q) || (t.description || '').toLowerCase().includes(q);
+        const hitType = !ft || t.type === ft;
+        const hitFrom = !from || (t.date && t.date >= from);
+        const hitTo = !to || (t.date && t.date <= to);
+        return hitText && hitType && hitFrom && hitTo;
+      }).sort((a,b) => (b.date||'').localeCompare(a.date||''));
+    }
+    function render(list = null) {
+      const data = list || filteredData();
+      const tbody = document.querySelector('#table tbody');
+      tbody.innerHTML = '';
+      
+      if (data.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6">
+              <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <p>Belum ada transaksi</p>
+              </div>
+            </td>
+          </tr>
+        `;
+      } else {
+        for (const t of data) {
+          const tr = document.createElement('tr');
+          const typeBadge = t.type === 'IN' 
+            ? '<span class="badge income"><i class="fas fa-arrow-down"></i> Pemasukan</span>' 
+            : '<span class="badge expense"><i class="fas fa-arrow-up"></i> Pengeluaran</span>';
+          tr.innerHTML = `
+            <td>${t.date || '-'}</td>
+            <td>${typeBadge}</td>
+            <td><strong>${t.category || '-'}</strong></td>
+            <td>${t.description || '-'}</td>
+            <td class="text-right"><strong>${formatRupiahInteger(t.amount)}</strong></td>
+            <td class="text-center">
+              <div class="action-buttons">
+                <button data-edit="${t.id}" class="outline">
+                  <i class="fas fa-edit"></i> Edit
+                </button>
+                <button data-del="${t.id}" class="danger">
+                  <i class="fas fa-trash"></i> Hapus
+                </button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        }
+      }
+      
+      const { totalIn, totalOut, balance } = calcSummary(data);
+      document.getElementById('totalIn').textContent = toIDRLabel(totalIn);
+      document.getElementById('totalOut').textContent = toIDRLabel(totalOut);
+      document.getElementById('balance').textContent = toIDRLabel(balance);
+    }
+
+    const amountView = document.getElementById('amountView');
+    const amountHidden = document.getElementById('amount');
+    amountView.addEventListener('input', () => {
+      const intVal = parseRupiahToInt(amountView.value);
+      amountHidden.value = intVal;
+      const formatted = formatRupiahInteger(intVal);
+      amountView.value = formatted;
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', () => {
+      const id = document.getElementById('editId').value || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+      const date = document.getElementById('date').value;
+      const type = document.getElementById('type').value;
+      const category = document.getElementById('category').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const amount = parseRupiahToInt(amountHidden.value || amountView.value);
+      if (!date || !type || !amount) { 
+        alert('⚠️ Tanggal, tipe, dan jumlah wajib diisi!'); 
+        return; 
+      }
+      upsert({ id, date, type, category, description, amount });
+      resetForm();
+      alert('✅ Transaksi berhasil disimpan!');
+    });
+
+    function resetForm() {
+      document.getElementById('editId').value = '';
+      document.getElementById('date').value = '';
+      document.getElementById('type').value = 'IN';
+      document.getElementById('category').value = '';
+      document.getElementById('description').value = '';
+      amountView.value = '';
+      amountHidden.value = '';
+    }
+    document.getElementById('resetFormBtn').addEventListener('click', resetForm);
+
+    document.getElementById('applyFilterBtn').addEventListener('click', () => render());
+    document.getElementById('clearFilterBtn').addEventListener('click', () => {
+      document.getElementById('q').value = '';
+      document.getElementById('filterType').value = '';
+      document.getElementById('from').value = '';
+      document.getElementById('to').value = '';
+      render();
+    });
+
+    document.getElementById('table').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      
+      if (btn.dataset.edit) {
+        const t = transactions.find(x => x.id === btn.dataset.edit);
+        if (!t) return;
+        document.getElementById('editId').value = t.id;
+        document.getElementById('date').value = t.date || '';
+        document.getElementById('type').value = t.type || 'IN';
+        document.getElementById('category').value = t.category || '';
+        document.getElementById('description').value = t.description || '';
+        amountHidden.value = t.amount ?? '';
+        amountView.value = formatRupiahInteger(t.amount ?? 0);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (btn.dataset.del) {
+        if (confirm('🗑️ Hapus transaksi ini?')) {
+          removeById(btn.dataset.del);
+          alert('✅ Transaksi berhasil dihapus!');
+        }
+      }
+    });
+
+    function exportNodeTableToCsv(tableNode, filename = 'catatan-keuangan.csv', separator = ',') {
+      const rows = tableNode.querySelectorAll('tr');
+      const csv = [];
+      for (let i = 0; i < rows.length; i++) {
+        const cols = rows[i].querySelectorAll('th, td');
+        const row = [];
+        for (let j = 0; j < cols.length; j++) {
+          let data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, ' ').replace(/\s\s+/g, ' ').trim();
+          data = data.replace(/"/g, '""');
+          row.push('"' + data + '"');
+        }
+        csv.push(row.join(separator));
+      }
+      const csvString = csv.join('\n');
+      try {
+        const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.href = url; link.download = filename;
+        document.body.appendChild(link); link.click();
+        document.body.removeChild(link); URL.revokeObjectURL(url);
+      } catch (e) {
+        alert('⚠️ Gagal mengekspor CSV');
+      }
+    }
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const table = document.getElementById('table');
+      const cloned = table.cloneNode(true);
+      cloned.querySelectorAll('thead th:last-child, tbody td:last-child').forEach(el => el.remove());
+      exportNodeTableToCsv(cloned, `catatan-keuangan-${new Date().toISOString().slice(0,10)}.csv`);
+      alert('✅ Data berhasil diekspor!');
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      if (confirm('⚠️ Hapus semua data? Tindakan ini tidak dapat dibatalkan!')) { 
+        transactions = []; 
+        save(); 
+        render(); 
+        alert('✅ Semua data berhasil dihapus!');
+      }
+    });
+
+    // Set tanggal hari ini sebagai default
+    document.getElementById('date').valueAsDate = new Date();
+
+    load(); render();
+  </script>
+</body>
+</html>

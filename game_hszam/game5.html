@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🔤 Word Hunt Challenge</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --gradient-1: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            --gradient-2: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+            --gradient-3: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
+            --gradient-4: linear-gradient(135deg, #43E97B 0%, #38F9D7 100%);
+            --gradient-5: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 50%, #F093FB 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            text-align: center;
+            margin-bottom: 20px;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--gradient-3);
+            padding: 15px;
+            border-radius: 18px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 15px rgba(79,172,254,0.3);
+        }
+
+        .stat-card:nth-child(2) {
+            background: var(--gradient-5);
+            box-shadow: 0 4px 15px rgba(250,112,154,0.3);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.95;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 14px;
+            border: none;
+            border-radius: 18px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            color: white;
+            touch-action: manipulation;
+        }
+
+        .btn-primary { background: var(--gradient-1); }
+        .btn-secondary { background: var(--gradient-4); }
+        .btn-hint { background: var(--gradient-5); }
+        .btn-help { background: var(--gradient-3); }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .grid-container {
+            background: var(--gradient-1);
+            padding: 15px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: inset 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        #grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 4px;
+            position: relative;
+            aspect-ratio: 1/1;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .cell {
+            aspect-ratio: 1/1;
+            background: rgba(255,255,255,0.95);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(16px, 3.5vw, 20px);
+            font-weight: 700;
+            color: #2D3436;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .cell.selecting {
+            background: var(--gradient-5);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(250,112,154,0.5);
+            z-index: 10;
+        }
+
+        .cell.found {
+            background: var(--gradient-4);
+            color: white;
+            animation: foundPulse 0.5s ease;
+        }
+
+        @keyframes foundPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .cell.valid {
+            background: #E3F2FD;
+        }
+
+        .cell.invalid {
+            background: #FFEBEE;
+        }
+
+        .word-section {
+            margin: 20px 0;
+        }
+
+        .word-section h3 {
+            font-family: 'Fredoka', sans-serif;
+            color: #2D3436;
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .word-item {
+            padding: 10px 18px;
+            background: white;
+            border: 3px solid #FF6B9D;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #FF6B9D;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(255,107,157,0.2);
+        }
+
+        .word-item.found {
+            background: var(--gradient-4);
+            color: white;
+            border-color: transparent;
+            text-decoration: line-through;
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+
+        .message {
+            background: var(--gradient-5);
+            color: white;
+            padding: 15px;
+            border-radius: 18px;
+            text-align: center;
+            font-weight: 600;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(250,112,154,0.3);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalIn 0.3s ease-out;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal h2 {
+            font-family: 'Fredoka', sans-serif;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .modal ol {
+            padding-left: 20px;
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .modal li {
+            margin-bottom: 12px;
+            color: #2D3436;
+        }
+
+        .modal strong {
+            color: #FF6B9D;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(240,147,251,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:active {
+            transform: scale(0.97);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-4);
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            .cell { font-size: 14px; border-radius: 8px; }
+            .word-item { font-size: 0.85rem; padding: 8px 14px; }
+            .controls { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔤 Word Hunt</h1>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-label">⏱️ Waktu</div>
+                <div class="stat-value" id="timeDisplay">05:00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">🎯 Tema</div>
+                <div class="stat-value" id="themeDisplay" style="font-size: 1.3rem;">Hewan</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="newGameBtn">🎮 Game Baru</button>
+            <button class="btn btn-hint" id="hintBtn">💡 Petunjuk</button>
+            <button class="btn btn-help" id="helpBtn">❓ Bantuan</button>
+            <button class="btn btn-secondary" id="backBtn">🏠 Kembali</button>
+        </div>
+
+        <div class="grid-container">
+            <div id="grid"></div>
+        </div>
+
+        <div class="message" id="message">
+            🎯 Geser untuk mencari kata!
+        </div>
+
+        <div class="word-section">
+            <h3>📝 Cari Kata Ini</h3>
+            <div class="word-list" id="wordList"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h2>📖 Cara Bermain</h2>
+            <ol>
+                <li><strong>Cari kata tersembunyi</strong> di dalam kotak huruf</li>
+                <li>Kata bisa <strong>mendatar, menurun, atau diagonal</strong></li>
+                <li>Kata bisa dibaca <strong>maju atau mundur</strong></li>
+                <li><strong>Geser jari/mouse</strong> untuk memilih huruf yang membentuk kata</li>
+                <li>Kata yang ditemukan akan <strong>berwarna hijau</strong></li>
+                <li>Kamu punya waktu <strong>5 menit</strong> untuk menemukan semua kata</li>
+                <li>Gunakan <strong>💡 Petunjuk</strong> jika kesulitan</li>
+                <li>Tekan <strong>❓ Bantuan</strong> untuk melihat panduan ini lagi</li>
+            </ol>
+            <button class="modal-btn" id="startBtn">🚀 Mulai Main!</button>
+        </div>
+    </div>
+
+    <script>
+        const themes = {
+            animals: {
+                name: "🐾 Hewan",
+                words: ["SINGA", "GAJAH", "KUDA", "KUCING", "ANJING", "BURUNG", "ULAR", "IKAN"]
+            },
+            plants: {
+                name: "🌿 Tumbuhan",
+                words: ["POHON", "BUNGA", "DAUN", "RUMPUT", "BAMBU", "KAKTUS", "PADI", "JAGUNG"]
+            },
+            countries: {
+                name: "🌍 Negara",
+                words: ["INDONESIA", "JEPANG", "CHINA", "INDIA", "BRASIL", "MESIR", "KOREA", "ITALIA"]
+            },
+            fruits: {
+                name: "🍎 Buah",
+                words: ["APEL", "PISANG", "JERUK", "MANGGA", "MELON", "ANGGUR", "NANAS", "PEPAYA"]
+            }
+        };
+
+        const size = 10;
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        let gridData = [];
+        let selectedCells = [];
+        let foundWords = [];
+        let currentWords = [];
+        let placedWords = [];
+        let timeLeft = 300;
+        let timer = null;
+        let isDragging = false;
+        let lastSelectedIndex = -1;
+
+        const grid = document.getElementById('grid');
+        const wordList = document.getElementById('wordList');
+        const message = document.getElementById('message');
+        const timeDisplay = document.getElementById('timeDisplay');
+        const themeDisplay = document.getElementById('themeDisplay');
+        const progressBar = document.getElementById('progressBar');
+        const modalOverlay = document.getElementById('modalOverlay');
+
+        // Tampilkan modal panduan
+        modalOverlay.classList.add('active');
+
+        function showModal() {
+            modalOverlay.classList.add('active');
+        }
+
+        function hideModal() {
+            modalOverlay.classList.remove('active');
+        }
+
+        function initGame() {
+            console.log("Memulai game baru...");
+            
+            grid.innerHTML = '';
+            wordList.innerHTML = '';
+            selectedCells = [];
+            foundWords = [];
+            placedWords = [];
+            timeLeft = 300;
+            lastSelectedIndex = -1;
+            clearInterval(timer);
+            updateTimeDisplay();
+            updateProgress();
+
+            const themeKeys = Object.keys(themes);
+            const currentTheme = themeKeys[Math.floor(Math.random() * themeKeys.length)];
+            themeDisplay.textContent = themes[currentTheme].name;
+
+            currentWords = [...themes[currentTheme].words];
+            console.log("Kata untuk tema:", currentTheme, currentWords);
+
+            // Tampilkan daftar kata
+            currentWords.forEach(word => {
+                const wordItem = document.createElement('div');
+                wordItem.className = 'word-item';
+                wordItem.textContent = word;
+                wordItem.dataset.word = word;
+                wordList.appendChild(wordItem);
+            });
+
+            // Inisialisasi grid dengan huruf acak
+            gridData = Array(size * size).fill('');
+            for (let i = 0; i < gridData.length; i++) {
+                gridData[i] = letters[Math.floor(Math.random() * letters.length)];
+            }
+
+            // Tempatkan kata-kata di grid
+            currentWords.forEach(word => {
+                placeWord(word);
+            });
+
+            console.log("Grid setelah penempatan kata:", gridData);
+
+            // Buat sel-sel grid
+            for (let i = 0; i < size * size; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.textContent = gridData[i];
+                cell.dataset.index = i;
+                cell.dataset.row = Math.floor(i / size);
+                cell.dataset.col = i % size;
+
+                cell.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    handleStart(e);
+                });
+                cell.addEventListener('mouseenter', handleMove);
+                cell.addEventListener('mouseup', handleEnd);
+                
+                // Touch events untuk mobile
+                cell.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    handleStart(touch);
+                }, { passive: false });
+                
+                cell.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    const touch = e.touches[0];
+                    handleMove(touch);
+                }, { passive: false });
+                
+                cell.addEventListener('touchend', (e) => {
+                    e.preventDefault();
+                    handleEnd();
+                }, { passive: false });
+
+                grid.appendChild(cell);
+            }
+
+            // Mulai timer
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimeDisplay();
+                if (timeLeft <= 0) {
+                    endGame(false);
+                }
+            }, 1000);
+
+            message.textContent = '🎯 Cari semua kata! Geser untuk memilih huruf!';
+        }
+
+        function placeWord(word) {
+            const directions = [
+                { r: 0, c: 1 },   // horizontal
+                { r: 1, c: 0 },   // vertical
+                { r: 1, c: 1 },   // diagonal down-right
+                { r: 1, c: -1 },  // diagonal down-left
+                { r: -1, c: 1 },  // diagonal up-right
+                { r: -1, c: -1 }, // diagonal up-left
+                { r: 0, c: -1 },  // horizontal kiri
+                { r: -1, c: 0 }   // vertical atas
+            ];
+
+            let placed = false;
+            let attempts = 0;
+            const maxAttempts = 100;
+
+            while (!placed && attempts < maxAttempts) {
+                attempts++;
+                
+                const dir = directions[Math.floor(Math.random() * directions.length)];
+                const reverse = Math.random() > 0.5;
+                const actualWord = reverse ? word.split('').reverse().join('') : word;
+
+                // Hitung batas-batas berdasarkan arah
+                let maxRow = size - 1;
+                let maxCol = size - 1;
+                let minRow = 0;
+                let minCol = 0;
+
+                if (dir.r > 0) maxRow = size - word.length;
+                if (dir.r < 0) minRow = word.length - 1;
+                if (dir.c > 0) maxCol = size - word.length;
+                if (dir.c < 0) minCol = word.length - 1;
+
+                if (minRow > maxRow || minCol > maxCol) continue;
+
+                const startRow = Math.floor(Math.random() * (maxRow - minRow + 1)) + minRow;
+                const startCol = Math.floor(Math.random() * (maxCol - minCol + 1)) + minCol;
+
+                const positions = [];
+                let canPlace = true;
+
+                for (let i = 0; i < word.length; i++) {
+                    const row = startRow + i * dir.r;
+                    const col = startCol + i * dir.c;
+                    const idx = row * size + col;
+
+                    if (row < 0 || row >= size || col < 0 || col >= size) {
+                        canPlace = false;
+                        break;
+                    }
+
+                    const currentLetter = gridData[idx];
+                    const neededLetter = actualWord[i];
+                    
+                    // Periksa apakah sel sudah terisi dengan huruf yang berbeda
+                    if (currentLetter !== neededLetter && currentLetter !== '') {
+                        canPlace = false;
+                        break;
+                    }
+
+                    positions.push({ idx, letter: neededLetter });
+                }
+
+                if (canPlace) {
+                    // Tempatkan kata di grid
+                    positions.forEach(({ idx, letter }) => {
+                        gridData[idx] = letter;
+                    });
+
+                    placedWords.push({
+                        word: word,
+                        positions: positions.map(p => p.idx),
+                        reversed: reverse
+                    });
+
+                    placed = true;
+                    console.log(`Berhasil menempatkan kata: ${word} (${reverse ? 'terbalik' : 'normal'})`);
+                }
+            }
+
+            if (!placed) {
+                console.warn(`Gagal menempatkan kata: ${word} setelah ${maxAttempts} percobaan`);
+            }
+        }
+
+        function handleStart(e) {
+            isDragging = true;
+            const cell = e.target.closest('.cell');
+            if (cell && !cell.classList.contains('found')) {
+                selectedCells = [cell];
+                lastSelectedIndex = parseInt(cell.dataset.index);
+                cell.classList.add('selecting');
+                playSound('select');
+            }
+        }
+
+        function handleMove(e) {
+            if (!isDragging) return;
+            
+            const cell = e.target.closest('.cell');
+            if (!cell || cell.classList.contains('found')) return;
+            
+            const currentIndex = parseInt(cell.dataset.index);
+            if (selectedCells.includes(cell)) return;
+
+            // Periksa apakah sel berdekatan dengan sel terakhir yang dipilih
+            const lastCell = selectedCells[selectedCells.length - 1];
+            if (lastCell) {
+                const lastIndex = parseInt(lastCell.dataset.index);
+                const lastRow = Math.floor(lastIndex / size);
+                const lastCol = lastIndex % size;
+                const currentRow = Math.floor(currentIndex / size);
+                const currentCol = currentIndex % size;
+                
+                const rowDiff = Math.abs(currentRow - lastRow);
+                const colDiff = Math.abs(currentCol - lastCol);
+                
+                // Hanya izinkan sel yang bersebelahan (termasuk diagonal)
+                if (rowDiff <= 1 && colDiff <= 1 && !(rowDiff === 0 && colDiff === 0)) {
+                    selectedCells.push(cell);
+                    cell.classList.add('selecting');
+                    lastSelectedIndex = currentIndex;
+                    playSound('select');
+                }
+            }
+        }
+
+        function handleEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+            
+            if (selectedCells.length > 0) {
+                checkWord();
+            }
+            
+            clearSelection();
+        }
+
+        function clearSelection() {
+            selectedCells.forEach(cell => {
+                cell.classList.remove('selecting');
+            });
+            selectedCells = [];
+            lastSelectedIndex = -1;
+        }
+
+        function checkWord() {
+            if (selectedCells.length < 2) return;
+
+            const selectedWord = selectedCells.map(cell => cell.textContent).join('');
+            const reversedWord = selectedWord.split('').reverse().join('');
+            
+            console.log("Kata yang dipilih:", selectedWord, "Terbalik:", reversedWord);
+
+            // Cari kata yang cocok
+            for (const placed of placedWords) {
+                if (foundWords.includes(placed.word)) continue;
+
+                if (selectedWord === placed.word || reversedWord === placed.word) {
+                    // Periksa apakah posisi sel yang dipilih sesuai
+                    const selectedIndices = selectedCells.map(cell => parseInt(cell.dataset.index));
+                    const isExactMatch = placed.positions.length === selectedIndices.length &&
+                                        placed.positions.every(pos => selectedIndices.includes(pos));
+
+                    if (isExactMatch) {
+                        foundWords.push(placed.word);
+                        
+                        // Tandai sel sebagai ditemukan
+                        placed.positions.forEach(idx => {
+                            const cell = grid.children[idx];
+                            cell.classList.add('found');
+                        });
+
+                        // Tandai kata di daftar
+                        const wordElement = document.querySelector(`.word-item[data-word="${placed.word}"]`);
+                        if (wordElement) {
+                            wordElement.classList.add('found');
+                        }
+
+                        playSound('found');
+                        message.textContent = `✨ Ditemukan: ${placed.word}!`;
+                        updateProgress();
+
+                        if (foundWords.length === currentWords.length) {
+                            setTimeout(() => endGame(true), 500);
+                        }
+
+                        return;
+                    }
+                }
+            }
+            
+            // Jika tidak ditemukan, beri feedback
+            message.textContent = "❌ Kata tidak ditemukan. Coba lagi!";
+            selectedCells.forEach(cell => {
+                cell.classList.add('invalid');
+                setTimeout(() => cell.classList.remove('invalid'), 500);
+            });
+        }
+
+        function giveHint() {
+            const remaining = placedWords.filter(p => !foundWords.includes(p.word));
+            if (remaining.length === 0) return;
+
+            const hint = remaining[Math.floor(Math.random() * remaining.length)];
+            
+            // Tampilkan petunjuk visual
+            hint.positions.forEach(idx => {
+                const cell = grid.children[idx];
+                cell.style.animation = 'none';
+                setTimeout(() => {
+                    cell.style.animation = 'foundPulse 0.8s ease 3';
+                }, 10);
+            });
+
+            playSound('hint');
+            message.textContent = `💡 Petunjuk: ${hint.word}`;
+            
+            // Highlight kata di daftar
+            const wordElement = document.querySelector(`.word-item[data-word="${hint.word}"]`);
+            if (wordElement) {
+                wordElement.style.animation = 'pulse 1s ease 2';
+                setTimeout(() => {
+                    wordElement.style.animation = '';
+                }, 2000);
+            }
+        }
+
+        function updateTimeDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            timeDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateProgress() {
+            const progress = (foundWords.length / currentWords.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function endGame(win) {
+            clearInterval(timer);
+            isDragging = false;
+
+            if (win) {
+                message.textContent = '🎉 SELAMAT! Semua kata berhasil ditemukan!';
+                playSound('win');
+                triggerConfetti();
+            } else {
+                const remaining = currentWords.filter(w => !foundWords.includes(w));
+                message.textContent = `⏰ Waktu habis! Kata yang belum ditemukan: ${remaining.join(', ')}`;
+            }
+        }
+
+        function playSound(type) {
+            // Efek suara sederhana menggunakan Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                switch(type) {
+                    case 'select':
+                        oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                        break;
+                    case 'found':
+                        oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                        oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+                        oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                        gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                        break;
+                    case 'hint':
+                        oscillator.frequency.setValueAtTime(392, audioContext.currentTime); // G4
+                        oscillator.frequency.setValueAtTime(493.88, audioContext.currentTime + 0.1); // B4
+                        gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+                        break;
+                    case 'win':
+                        // Skala naik
+                        const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.50];
+                        notes.forEach((freq, i) => {
+                            oscillator.frequency.setValueAtTime(freq, audioContext.currentTime + (i * 0.1));
+                        });
+                        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.8);
+                        break;
+                }
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("Audio tidak tersedia:", e);
+            }
+        }
+
+        function triggerConfetti() {
+            // Simple confetti effect menggunakan elemen HTML
+            for (let i = 0; i < 50; i++) {
+                createConfettiPiece();
+            }
+        }
+
+        function createConfettiPiece() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.background = `linear-gradient(45deg, 
+                hsl(${Math.random() * 360}, 100%, 50%),
+                hsl(${Math.random() * 360}, 100%, 70%)
+            )`;
+            confetti.style.borderRadius = '50%';
+            confetti.style.top = '50%';
+            confetti.style.left = `${Math.random() * 100}%`;
+            confetti.style.zIndex = '9999';
+            confetti.style.pointerEvents = 'none';
+            
+            document.body.appendChild(confetti);
+            
+            const animation = confetti.animate([
+                { 
+                    transform: 'translateY(0) rotate(0deg)',
+                    opacity: 1 
+                },
+                { 
+                    transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg)`,
+                    opacity: 0 
+                }
+            ], {
+                duration: 2000 + Math.random() * 2000,
+                easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+            });
+            
+            animation.onfinish = () => {
+                confetti.remove();
+            };
+        }
+
+        // Event Listeners
+        document.getElementById('newGameBtn').addEventListener('click', initGame);
+        document.getElementById('hintBtn').addEventListener('click', giveHint);
+        document.getElementById('helpBtn').addEventListener('click', showModal);
+        document.getElementById('backBtn').addEventListener('click', () => {
+            window.location.href = 'index.html';
+        });
+        document.getElementById('startBtn').addEventListener('click', () => {
+            hideModal();
+            initGame();
+        });
+
+        // Tambahkan mousemove listener untuk seluruh grid
+        grid.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                const cell = e.target.closest('.cell');
+                if (cell) handleMove(e);
+            }
+        });
+
+        // Tambahkan mouseup listener untuk seluruh dokumen
+        document.addEventListener('mouseup', handleEnd);
+        document.addEventListener('touchend', handleEnd);
+
+        // Cegah konteks menu pada sel grid
+        grid.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            return false;
+        });
+    </script>
+</body>
+</html>

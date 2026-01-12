@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Neon Brick Breaker Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #0b0f1a 0%, #1a1f3a 100%);
+      --paddle: #00ffff;
+      --ball: #ff00ff;
+      --block1: #00ff88;
+      --block2: #ff5500;
+      --block3: #aa00ff;
+      --text: #ffffff;
+      --glow: 0 0 15px currentColor;
+      --particle: rgba(255,255,255,0.7);
+    }
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Orbitron', 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      touch-action: pan-y;
+      padding: 10px;
+    }
+    h1 {
+      margin: 10px 0 15px;
+      font-size: clamp(1.2rem, 5vw, 2rem);
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .game-container {
+      position: relative;
+      width: 100%;
+      max-width: min(400px, 95vw);
+      margin: 0 auto;
+    }
+    canvas {
+      background: #111;
+      border: 2px solid var(--paddle);
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,255,255,0.5), 
+                  0 0 40px rgba(0,255,255,0.3);
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+    }
+    .controls {
+      display: flex;
+      width: 100%;
+      max-width: 350px;
+      justify-content: space-around;
+      margin: 15px auto 0;
+      gap: 20px;
+    }
+    .btn {
+      background: var(--paddle);
+      border: none;
+      width: clamp(60px, 15vw, 70px);
+      height: clamp(60px, 15vw, 70px);
+      border-radius: 50%;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: #000;
+      box-shadow: var(--glow);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .btn:active {
+      transform: scale(0.92);
+      box-shadow: 0 0 10px var(--paddle);
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn:active::after {
+      opacity: 0.4;
+    }
+    .start-btn {
+      background: #ff00ff;
+      border: none;
+      color: white;
+      padding: clamp(10px, 2.5vw, 12px) clamp(25px, 6vw, 30px);
+      font-size: clamp(1rem, 3.5vw, 1.2rem);
+      border-radius: 30px;
+      margin: 15px auto;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.7);
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      display: block;
+      touch-action: manipulation;
+    }
+    .start-btn:active {
+      transform: scale(0.95);
+      box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+    }
+    footer {
+      margin-top: 15px;
+      text-align: center;
+      font-size: clamp(0.7rem, 2.5vw, 0.8rem);
+      color: rgba(255,255,255,0.7);
+      width: 100%;
+      padding: 0 10px;
+    }
+    .menu-btn {
+      background: #00ff88;
+      border: none;
+      color: #000;
+      padding: clamp(8px, 2vw, 10px) clamp(16px, 4vw, 20px);
+      font-size: clamp(0.85rem, 3vw, 1rem);
+      border-radius: 20px;
+      margin-top: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.7);
+      font-family: 'Orbitron', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+    .menu-btn:active {
+      transform: scale(0.95);
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 5px;
+      }
+      h1 {
+        margin: 5px 0 10px;
+      }
+      .controls {
+        margin-top: 10px;
+      }
+    }
+    
+    @media (max-height: 700px) {
+      h1 { 
+        margin: 5px 0; 
+        font-size: clamp(1rem, 4vw, 1.2rem); 
+      }
+      .start-btn {
+        margin: 10px auto;
+        padding: 8px 20px;
+      }
+      footer {
+        margin-top: 10px;
+      }
+    }
+    
+    @media (max-height: 600px) {
+      h1 {
+        font-size: 1rem;
+        margin: 3px 0 5px;
+      }
+      .controls {
+        margin-top: 8px;
+      }
+      .start-btn {
+        margin: 8px auto;
+      }
+      footer {
+        margin-top: 8px;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <h1>🚀 Neon Brick Breaker Pro</h1>
+  <div class="game-container">
+    <canvas id="gameCanvas"></canvas>
+  </div>
+  
+  <button class="start-btn" id="startBtn">START GAME</button>
+  
+  <div class="controls">
+    <button class="btn" id="leftBtn">←</button>
+    <button class="btn" id="rightBtn">→</button>
+  </div>
+  
+  <footer>
+    <p>❤️ | Neon Brick Breaker Pro</p>
+    <button class="menu-btn" id="menuBtn">
+      <i class="fas fa-home"></i> Menu
+    </button>
+  </footer>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const gameContainer = document.querySelector('.game-container');
+    const startBtn = document.getElementById('startBtn');
+    const menuBtn = document.getElementById('menuBtn');
+
+    // Dynamic canvas sizing
+    let canvasWidth, canvasHeight;
+    
+    function resizeCanvas() {
+      const container = gameContainer;
+      const containerWidth = container.clientWidth;
+      
+      // Set canvas logical size
+      canvasWidth = Math.min(containerWidth, 400);
+      canvasHeight = canvasWidth * 1.4; // Aspect ratio 1:1.4
+      
+      canvas.width = canvasWidth;
+      canvas.height = canvasHeight;
+      
+      // Recalculate game elements if game is running
+      if (gameRunning) {
+        calculateBlockDimensions();
+        // Reposition paddle if needed
+        if (paddle) {
+          paddle.x = Math.min(paddle.x, canvasWidth - paddle.width);
+        }
+      }
+    }
+
+    // Game settings (will be scaled based on canvas size)
+    let PADDLE_WIDTH, PADDLE_HEIGHT, BALL_RADIUS, BLOCK_GAP;
+    const BLOCK_ROWS = 5;
+    const BLOCK_COLS = 6; // Reduced for better mobile experience
+    const INITIAL_BALL_SPEED = 4;
+    
+    // Game variables
+    let paddle, ball, blocks, particles = [];
+    let rows = BLOCK_ROWS, cols = BLOCK_COLS, score = 0, level = 1, lives = 3;
+    let blockWidth, blockHeight;
+    let gameRunning = false;
+    
+    // Game state
+    const gameState = {
+      MENU: 0,
+      PLAYING: 1,
+      GAME_OVER: 2,
+      LEVEL_COMPLETE: 3
+    };
+    let currentState = gameState.MENU;
+
+    // Calculate proportional dimensions
+    function calculateBlockDimensions() {
+      // Scale game elements based on canvas size
+      PADDLE_WIDTH = canvasWidth * 0.22; // 22% of canvas width
+      PADDLE_HEIGHT = canvasHeight * 0.025; // 2.5% of canvas height
+      BALL_RADIUS = canvasWidth * 0.022; // 2.2% of canvas width
+      BLOCK_GAP = canvasWidth * 0.014; // 1.4% of canvas width
+      
+      blockWidth = (canvasWidth - (cols + 1) * BLOCK_GAP) / cols;
+      blockHeight = canvasHeight * 0.042; // 4.2% of canvas height
+    }
+
+    // Initialize game
+    function initGame() {
+      resizeCanvas();
+      calculateBlockDimensions();
+      
+      // Setup paddle
+      paddle = { 
+        x: canvasWidth / 2 - PADDLE_WIDTH / 2, 
+        y: canvasHeight - canvasHeight * 0.08, 
+        width: PADDLE_WIDTH, 
+        height: PADDLE_HEIGHT, 
+        speed: canvasWidth * 0.022 // 2.2% of canvas width
+      };
+      
+      // Setup ball
+      resetBall();
+      
+      // Clear particles and create blocks
+      particles = [];
+      createBlocks();
+      
+      // Start game loop if not already running
+      if (!gameRunning) {
+        gameRunning = true;
+        requestAnimationFrame(gameLoop);
+      }
+    }
+
+    function resetBall() {
+      const speed = INITIAL_BALL_SPEED * (canvasWidth / 360); // Scale speed
+      ball = { 
+        x: canvasWidth / 2, 
+        y: canvasHeight - canvasHeight * 0.125, 
+        radius: BALL_RADIUS, 
+        dx: speed * (Math.random() > 0.5 ? 1 : -1), 
+        dy: -speed,
+        color: getRandomColor()
+      };
+    }
+
+    function getRandomColor() {
+      const colors = ['#ff00ff', '#00ffff', '#ff5500', '#aa00ff', '#ffff00'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function createBlocks() {
+      blocks = [];
+      const blockColors = ['#00ff88', '#ff5500', '#aa00ff'];
+      const startY = canvasHeight * 0.12; // Start blocks at 12% from top
+      
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          blocks.push({
+            x: c * (blockWidth + BLOCK_GAP) + BLOCK_GAP,
+            y: r * (blockHeight + BLOCK_GAP) + startY,
+            width: blockWidth,
+            height: blockHeight,
+            color: blockColors[r % blockColors.length],
+            health: r < 2 ? 1 : (r < 4 ? 2 : 3),
+            maxHealth: r < 2 ? 1 : (r < 4 ? 2 : 3),
+            destroyed: false
+          });
+        }
+      }
+    }
+
+    function createParticles(x, y, color, count = 10) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          size: Math.random() * 3 + 1,
+          color: color,
+          speedX: (Math.random() - 0.5) * 4,
+          speedY: (Math.random() - 0.5) * 4,
+          life: 30 + Math.random() * 20,
+          opacity: 1
+        });
+      }
+    }
+
+    function drawBlocks() {
+      blocks.forEach(b => {
+        if (!b.destroyed) {
+          const healthPercentage = b.health / b.maxHealth;
+          ctx.fillStyle = b.color;
+          ctx.shadowColor = b.color;
+          ctx.shadowBlur = 10;
+          ctx.fillRect(b.x, b.y, b.width * healthPercentage, b.height);
+          ctx.shadowBlur = 0;
+          
+          if (b.maxHealth > 1) {
+            ctx.fillStyle = '#fff';
+            ctx.font = `bold ${Math.max(10, blockHeight * 0.5)}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(b.health, b.x + b.width/2, b.y + b.height/2);
+          }
+        }
+      });
+    }
+
+    function drawPaddle() {
+      ctx.fillStyle = '#00ffff';
+      ctx.shadowColor = '#00ffff';
+      ctx.shadowBlur = 15;
+      ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+      ctx.shadowBlur = 0;
+    }
+
+    function drawBall() {
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+      ctx.fillStyle = ball.color;
+      ctx.shadowColor = ball.color;
+      ctx.shadowBlur = 15;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    function drawParticles() {
+      particles.forEach((p, index) => {
+        ctx.globalAlpha = p.opacity;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.life--;
+        p.opacity = p.life / 50;
+        
+        if (p.life <= 0) {
+          particles.splice(index, 1);
+        }
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    function drawUI() {
+      const fontSize = Math.max(12, canvasWidth * 0.036);
+      ctx.font = `${fontSize}px 'Orbitron', sans-serif`;
+      ctx.fillStyle = "#fff";
+      ctx.textAlign = 'left';
+      ctx.fillText(`SCORE: ${score}`, 10, fontSize + 8);
+      
+      ctx.textAlign = 'center';
+      ctx.fillText(`LEVEL ${level}`, canvasWidth / 2, fontSize + 8);
+      
+      ctx.textAlign = 'right';
+      ctx.fillText(`LIVES: ${'❤️'.repeat(lives)}`, canvasWidth - 10, fontSize + 8);
+      
+      if (currentState === gameState.MENU) {
+        drawCenteredText("TAP START TO PLAY", 0, "#00ffff", canvasWidth * 0.05);
+        drawCenteredText("USE TOUCH OR ARROWS", 30, "#ffffff", canvasWidth * 0.04);
+      } else if (currentState === gameState.GAME_OVER) {
+        drawCenteredText("GAME OVER", -30, "#ff0000", canvasWidth * 0.06);
+        drawCenteredText(`SCORE: ${score}`, 10, "#ffffff", canvasWidth * 0.045);
+        drawCenteredText("TAP START AGAIN", 50, "#00ffff", canvasWidth * 0.04);
+      } else if (currentState === gameState.LEVEL_COMPLETE) {
+        drawCenteredText("LEVEL COMPLETE!", -30, "#00ff88", canvasWidth * 0.055);
+        drawCenteredText(`SCORE: ${score}`, 10, "#ffffff", canvasWidth * 0.045);
+        drawCenteredText("TAP TO CONTINUE", 50, "#00ffff", canvasWidth * 0.04);
+      }
+    }
+
+    function drawCenteredText(text, yOffset = 0, color = "#ffffff", fontSize = 20) {
+      ctx.font = `${fontSize}px 'Orbitron', sans-serif`;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 10;
+      ctx.fillText(text, canvasWidth / 2, canvasHeight / 2 + yOffset);
+      ctx.shadowBlur = 0;
+    }
+
+    // Main game loop
+    function gameLoop() {
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      
+      if (currentState === gameState.PLAYING) {
+        updateGame();
+      }
+      
+      drawGame();
+      
+      if (gameRunning) {
+        requestAnimationFrame(gameLoop);
+      }
+    }
+
+    function updateGame() {
+      ball.x += ball.dx;
+      ball.y += ball.dy;
+
+      if (ball.x < ball.radius || ball.x > canvasWidth - ball.radius) {
+        ball.dx *= -1;
+        createParticles(ball.x, ball.y, ball.color);
+      }
+      if (ball.y < ball.radius) {
+        ball.dy *= -1;
+        createParticles(ball.x, ball.y, ball.color);
+      }
+
+      if (ball.y + ball.radius > paddle.y && 
+          ball.y - ball.radius < paddle.y + paddle.height &&
+          ball.x > paddle.x && ball.x < paddle.x + paddle.width) {
+        
+        let hitPos = (ball.x - paddle.x) / paddle.width;
+        hitPos = hitPos * 2 - 1;
+        ball.dx = hitPos * 5 * (canvasWidth / 360);
+        ball.dy = -Math.abs(ball.dy);
+        ball.color = getRandomColor();
+        createParticles(ball.x, ball.y, ball.color, 15);
+      }
+
+      if (ball.y > canvasHeight) {
+        lives--;
+        createParticles(ball.x, ball.y, '#ff0000', 25);
+        
+        if (lives <= 0) {
+          currentState = gameState.GAME_OVER;
+          startBtn.style.display = 'block';
+        } else {
+          resetBall();
+        }
+      }
+
+      let allDestroyed = true;
+      blocks.forEach(b => {
+        if (!b.destroyed) {
+          allDestroyed = false;
+          
+          if (ball.x > b.x && ball.x < b.x + b.width &&
+              ball.y > b.y && ball.y < b.y + b.height) {
+            
+            let overlapX = Math.min(
+              Math.abs(ball.x - b.x),
+              Math.abs(ball.x - (b.x + b.width))
+            );
+            let overlapY = Math.min(
+              Math.abs(ball.y - b.y),
+              Math.abs(ball.y - (b.y + b.height))
+            );
+            
+            if (overlapX < overlapY) {
+              ball.dx *= -1;
+            } else {
+              ball.dy *= -1;
+            }
+            
+            b.health--;
+            if (b.health <= 0) {
+              b.destroyed = true;
+              createParticles(b.x + b.width/2, b.y + b.height/2, b.color, 12);
+            }
+            
+            score += 10;
+            ball.color = getRandomColor();
+          }
+        }
+      });
+      
+      if (allDestroyed) {
+        currentState = gameState.LEVEL_COMPLETE;
+        level++;
+        startBtn.style.display = 'block';
+      }
+    }
+
+    function drawGame() {
+      drawBlocks();
+      drawPaddle();
+      drawBall();
+      drawParticles();
+      drawUI();
+    }
+
+    // Event listeners
+    startBtn.addEventListener('click', () => {
+      if (currentState !== gameState.PLAYING) {
+        currentState = gameState.PLAYING;
+        startBtn.style.display = 'none';
+        if (lives <= 0) {
+          score = 0;
+          lives = 3;
+          level = 1;
+        }
+        initGame();
+      }
+    });
+
+    menuBtn.addEventListener('click', () => {
+      window.location.href = "index.html";
+    });
+
+    // Mouse/Touch controls for paddle
+    function handlePointerMove(clientX) {
+      if (currentState === gameState.PLAYING) {
+        const rect = canvas.getBoundingClientRect();
+        const x = (clientX - rect.left) * (canvasWidth / rect.width);
+        paddle.x = x - paddle.width / 2;
+        paddle.x = Math.max(0, Math.min(canvasWidth - paddle.width, paddle.x));
+      }
+    }
+
+    gameContainer.addEventListener('mousemove', (e) => {
+      handlePointerMove(e.clientX);
+    });
+
+    gameContainer.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      handlePointerMove(e.touches[0].clientX);
+    }, { passive: false });
+
+    // Keyboard controls
+    document.addEventListener("keydown", (e) => {
+      if (currentState === gameState.PLAYING) {
+        if (e.key === "ArrowLeft") {
+          paddle.x -= paddle.speed * 1.5;
+          paddle.x = Math.max(0, paddle.x);
+        }
+        if (e.key === "ArrowRight") {
+          paddle.x += paddle.speed * 1.5;
+          paddle.x = Math.min(canvasWidth - paddle.width, paddle.x);
+        }
+      } else if (e.key === " " || e.key === "Enter") {
+        if (currentState !== gameState.PLAYING) {
+          startBtn.click();
+        }
+      }
+    });
+
+    // Mobile button controls
+    let moveInterval;
+    
+    document.getElementById("leftBtn").addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveInterval = setInterval(() => {
+        if (currentState === gameState.PLAYING) {
+          paddle.x -= paddle.speed;
+          paddle.x = Math.max(0, paddle.x);
+        }
+      }, 16);
+    });
+
+    document.getElementById("rightBtn").addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveInterval = setInterval(() => {
+        if (currentState === gameState.PLAYING) {
+          paddle.x += paddle.speed;
+          paddle.x = Math.min(canvasWidth - paddle.width, paddle.x);
+        }
+      }, 16);
+    });
+
+    document.getElementById("leftBtn").addEventListener("touchend", () => {
+      clearInterval(moveInterval);
+    });
+
+    document.getElementById("rightBtn").addEventListener("touchend", () => {
+      clearInterval(moveInterval);
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      if (gameRunning) {
+        resizeCanvas();
+        calculateBlockDimensions();
+      }
+    });
+
+    // Initialize the game
+    initGame();
+  </script>
+</body>
+</html>
